@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
-import { researchPapers } from '../data/site'
+import { primaryResearch, researchPapers } from '../data/site'
 import Reveal from './Reveal'
 import SectionStickman from './SectionStickman'
 
@@ -158,19 +158,21 @@ export default function Research() {
       <Reveal className="research-panel">
         <SectionStickman variant="telescope" className="stickman-research-ledge" width={46} height={42} />
         <div className="research-copy">
-          <span className="eyebrow">Primary Investigation</span>
-          <h3>
-            Multimodal
-            <br />
-            deepfake detection
-          </h3>
-          <p>
-            Exploring how audio and visual evidence converge to identify synthetic and manipulated
-            media across FaceForensics++, DF40, Celeb-DF, and SDFDC, focusing on cross-dataset
-            generalization.
-          </p>
-          <Link className="text-link" to="/projects/multimodal-deepfake-detection">
-            Explore the case study <ArrowUpRight size={16} />
+          <span className="eyebrow">{primaryResearch.eyebrow}</span>
+          <h3>{primaryResearch.title}</h3>
+          <span className="research-venue">{primaryResearch.venue}</span>
+          <p>{primaryResearch.summary}</p>
+          {primaryResearch.highlights?.length > 0 && (
+            <div className="research-metrics">
+              {primaryResearch.highlights.map(item => (
+                <span key={item} className="research-metric-pill">
+                  {item}
+                </span>
+              ))}
+            </div>
+          )}
+          <Link className="text-link" to={primaryResearch.url}>
+            {primaryResearch.ctaLabel} <ArrowUpRight size={16} />
           </Link>
         </div>
 
@@ -179,7 +181,7 @@ export default function Research() {
 
       <div className="papers-grid">
         {researchPapers.map((paper, idx) => {
-          const isExternalFile = paper.url?.startsWith('/certificates/')
+          const isExternalFile = paper.url?.startsWith('/certificates/') || /^https?:\/\//i.test(paper.url || '')
           const cardContent = (
             <>
               <div className="paper-card-top">
@@ -189,6 +191,12 @@ export default function Research() {
               <h4>{paper.title}</h4>
               <span className="paper-venue">{paper.venue}</span>
               <p>{paper.summary}</p>
+              {paper.url && (
+                <span className="paper-card-footer">
+                  {paper.ctaLabel || (isExternalFile ? 'View certificate' : 'Explore study')}
+                  <ArrowUpRight size={14} />
+                </span>
+              )}
             </>
           )
 

@@ -401,30 +401,44 @@ export const projects = [
   }
 ];
 
+export const primaryResearch = {
+  eyebrow: 'Primary Investigation',
+  title: 'Multimodal Deepfake Detection',
+  venue: 'Cross-Dataset Audio-Visual Fusion Study · Ongoing',
+  summary:
+    'Exploring how spatial facial artefacts, temporal frame sampling, and acoustic embeddings converge to detect synthetic media across FaceForensics++, DF40, Celeb-DF, and SDFDC, focusing on cross-dataset ROC-AUC generalization.',
+  highlights: ['Audio + Visual Fusion', '4 Benchmark Datasets', 'Cross-Dataset ROC-AUC'],
+  ctaLabel: 'Explore the case study',
+  url: '/projects/multimodal-deepfake-detection'
+};
+
 export const researchPapers = [
   {
     title: 'Deep Kernel Learning for Diabetic Retinopathy Detection Using Retinal Fundus Images',
     venue: '17th International Conference on Recent Engineering and Technology (ICRET 2026)',
     summary:
-      'Presented clinical medical imaging research investigating hybrid deep kernel representations on retinal fundus scans.',
+      'Presented clinical medical imaging research investigating hybrid deep kernel representations on retinal fundus scans at SVIT × Samarkand State University.',
     status: 'PRESENTED · MAY 2026',
+    ctaLabel: 'View certificate',
     url: '/certificates/icret-2026-deep-kernel.jpeg'
-  },
-  {
-    title: 'Multimodal Deepfake Detection',
-    venue: 'Cross-Dataset Audio-Visual Fusion Study',
-    summary:
-      'Investigating face-region spatial features, temporal sampling, and acoustic cues across FaceForensics++, DF40, Celeb-DF, and SDFDC.',
-    status: 'IN PROGRESS',
-    url: '/projects/multimodal-deepfake-detection'
   },
   {
     title: 'Rule-Based Auto Remediation for Known Issues',
     venue: 'Unisys India Campus Research Collaboration',
     summary:
-      'Structured Windows event monitoring paired with deterministic signature rules and automated PowerShell recovery workflows.',
+      'Structured Windows Event Viewer telemetry paired with deterministic signature rules and automated PowerShell recovery workflows during a 7-month collaboration.',
     status: 'RECOGNIZED · 2026',
+    ctaLabel: 'Explore case study',
     url: '/projects/rule-based-auto-remediation'
+  },
+  {
+    title: 'Explainable Multi-Signal NLP vs. Seq2Seq Transformers',
+    venue: 'Comparative Grammar & Spelling Evaluation · LexiFix AI',
+    summary:
+      'Benchmarked sub-millisecond deterministic signals (Damerau-Levenshtein, Soundex, QWERTY proximity, bigrams) against T5-base and Flan-T5 on CER, WER, and F1.',
+    status: 'BENCHMARK · 24 TESTS',
+    ctaLabel: 'Explore case study',
+    url: '/projects/lexifix-ai'
   }
 ];
 
@@ -733,7 +747,7 @@ export const terminalCommands = {
     'Featured projects: Grass-Roots, MusicLens, Threat Analyzer, Sign Language Recognition, Multimodal Deepfake Detection, and Rule-Based Auto Remediation (plus StudyFlow & DietingDisk).',
 
   research:
-    'Research highlights: Audio-visual multimodal deepfake detection and ICRET 2026 presentation on Deep Kernel Learning for Diabetic Retinopathy.',
+    'Research highlights: Multimodal Deepfake Detection, ICRET 2026 Deep Kernel Learning paper, Unisys Auto-Remediation research, and LexiFix AI NLP benchmarks.',
 
   skills:
     'Explore the Skills section for my programming languages, AI/ML frameworks, web/app technologies, and 3D/embedded tools.',
