@@ -2,15 +2,14 @@
 export const profile = {
   name: 'Rishith Suresh',
   shortName: 'rishith.',
-  role: 'CS & Engineering (CGPA 8.80) · LRDE DRDO Intern · ARVR HUB President',
+  role: 'CS & Engineering · LRDE DRDO Intern · ARVR HUB President',
   tagline: 'Working on Radar Applications, Multimodal AI, and Full-Stack Systems.',
   photo: '/photo.jpg',
   intro:
-    'I am a B.E. Computer Science & Engineering student at B.M.S. Institute of Technology and Management, Bengaluru (CGPA 8.80), Radar Application Intern at LRDE · DRDO, and President of ARVR HUB BMSIT. From Unisys Windows auto-remediation and ICRET ’26 medical imaging research to full-stack AI apps, I enjoy building across theory and shipping code.',
+    'I am a B.E. Computer Science & Engineering student at B.M.S. Institute of Technology and Management, Bengaluru, Radar Application Intern at LRDE · DRDO, and President of ARVR HUB BMSIT. From Unisys Windows auto-remediation and ICRET ’26 medical imaging research to full-stack AI apps, I enjoy building across theory and shipping code.',
   location: 'Bengaluru, India',
 
   email: 'rishithsuresh10@gmail.com',
-  phone: '+91 7892379634',
   github: 'https://github.com/RishithSuresh',
   linkedin: 'https://www.linkedin.com/in/rishith-suresh-10173nh/',
 
@@ -665,10 +664,10 @@ export const experience = [
   },
   {
     period: 'Sept 2023 — Present',
-    role: 'B.E. Computer Science & Engineering · CGPA 8.80',
+    role: 'B.E. Computer Science & Engineering',
     organization: 'BMS Institute of Technology and Management, Bengaluru',
     detail:
-      'Pursuing undergraduate CSE (following Class 12 — 89.7% and Class 10 — 93% at St. Mary’s International School, Chikmagaluru) while leading technical research and student initiatives.'
+      'Pursuing undergraduate CSE (alumnus of St. Mary’s International School, Chikmagaluru) while leading technical research and student initiatives.'
   }
 ];
 
@@ -741,7 +740,7 @@ export const terminalCommands = {
     `${profile.name} — ${profile.role} · ${profile.location}`,
 
   about:
-    'Rishith Suresh — B.E. CSE (2023–2027, CGPA 8.80) at BMSIT&M, Bengaluru. Radar Application Intern at LRDE · DRDO, ARVR HUB President, former IDRA & Unisys India student researcher.',
+    'Rishith Suresh — B.E. CSE student at BMSIT&M, Bengaluru. Radar Application Intern at LRDE · DRDO, ARVR HUB President, former IDRA & Unisys India student researcher.',
 
   projects:
     'Featured projects: Grass-Roots, MusicLens, Threat Analyzer, Sign Language Recognition, Multimodal Deepfake Detection, and Rule-Based Auto Remediation (plus StudyFlow & DietingDisk).',
@@ -753,13 +752,13 @@ export const terminalCommands = {
     'Explore the Skills section for my programming languages, AI/ML frameworks, web/app technologies, and 3D/embedded tools.',
 
   experience:
-    'Experience: Radar Application Intern at LRDE · DRDO (Sept–Dec 2026); Data Science & AI Trainee at IDRA; Student Researcher at Unisys India; ARVR HUB President & Chief Secretary; B.E. CSE at BMSIT&M (CGPA 8.80).',
+    'Experience: Radar Application Intern at LRDE · DRDO; Data Science & AI Trainee at IDRA; Student Researcher at Unisys India; ARVR HUB President & Chief Secretary; B.E. CSE at BMSIT&M.',
 
   github:
     `GitHub profile: ${getGithubUrl(profile.github)}`,
 
   contact:
-    `Email: ${profile.email} · Phone: ${profile.phone} · Based in ${profile.location}`,
+    `Email: ${profile.email} · Based in ${profile.location}`,
 
   clear: ''
 };

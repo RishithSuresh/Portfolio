@@ -28,7 +28,7 @@ const pillars = [
 ]
 
 const facts = [
-  'CGPA 8.80 · BMSIT&M',
+  'B.E. CSE · BMSIT&M',
   'LRDE · DRDO Intern',
   'ARVR HUB President',
   'CySecK Student Head'
@@ -61,7 +61,7 @@ export default function BentoIntro() {
             </h3>
             <p>
               Pursuing Computer Science &amp; Engineering at B.M.S. Institute of Technology and
-              Management (CGPA 8.80; St. Mary&apos;s International School: 12th 89.7%, 10th 93%). As
+              Management (alumnus of St. Mary&apos;s International School, Chikmagaluru). As
               Radar Application Intern at LRDE · DRDO, Unisys student researcher, and President of
               ARVR HUB BMSIT, I build across AI, computer vision, systems, and full-stack software.
             </p>

@@ -44,7 +44,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.16 }}
           >
-            B.E. CSE (CGPA 8.80) · ARVR HUB PRESIDENT · BENGALURU
+            B.E. CSE · ARVR HUB PRESIDENT · BENGALURU
           </motion.span>
 
           <motion.p
@@ -53,7 +53,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.22 }}
           >
-            CS engineer at <strong>BMSIT&amp;M</strong> working on Radar Applications at{' '}
+            Computer Science student at <strong>BMSIT&amp;M</strong> &amp; Radar Application Intern at{' '}
             <strong>LRDE · DRDO</strong> — building multimodal AI, Solidity &amp; full-stack
             software.
           </motion.p>
