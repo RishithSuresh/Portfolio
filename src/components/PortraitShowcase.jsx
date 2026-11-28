@@ -99,7 +99,7 @@ export default function PortraitShowcase() {
         <Sparkles size={11} /> LRDE · DRDO Intern
       </div>
       <div className="portrait-chip portrait-chip-bottom">
-        BMSIT&amp;M · Bengaluru
+        ARVR HUB President
       </div>
 
       {!profile.photo && (

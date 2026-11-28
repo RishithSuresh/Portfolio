@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import Navbar from './components/Navbar'
+import CommandPalette from './components/CommandPalette'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 
@@ -26,14 +28,27 @@ function RouteView() {
 }
 
 export default function App() {
+  const [cmdOpen, setCmdOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 30, restDelta: 0.001 })
+
+  useEffect(() => {
+    const onKeyDown = e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCmdOpen(v => !v)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   return (
     <>
       <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
-      <Navbar />
+      <Navbar onOpenSearch={() => setCmdOpen(true)} />
       <RouteView />
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
     </>
   )
 }

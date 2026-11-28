@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Search } from 'lucide-react'
 import { profile } from '../data/site'
 import SectionStickman from './SectionStickman'
 
@@ -13,7 +13,7 @@ const links = [
   ['Contact', '#contact']
 ]
 
-export default function Navbar() {
+export default function Navbar({ onOpenSearch }) {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
@@ -54,6 +54,19 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          {onOpenSearch && (
+            <button
+              type="button"
+              className="nav-search-btn"
+              onClick={onOpenSearch}
+              aria-label="Open command palette"
+            >
+              <Search size={14} />
+              <span className="nav-search-label">Quick jump</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+          )}
+
           <div className="nav-cta-wrap">
             <SectionStickman variant="peeker" className="stickman-nav-peeker" width={26} height={26} />
             <a

@@ -8,7 +8,8 @@ import {
   Github,
   Linkedin,
   Loader2,
-  Mail
+  Mail,
+  Phone
 } from 'lucide-react'
 import { profile, getGithubUrl } from '../data/site'
 import Reveal from './Reveal'
@@ -131,6 +132,11 @@ export default function Contact() {
             <a href={`mailto:${profile.email}`}>
               <Mail size={15} /> Email
             </a>
+            {profile.phone && (
+              <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
+                <Phone size={15} /> {profile.phone}
+              </a>
+            )}
             <button type="button" className="copy-email-btn" onClick={copyEmail}>
               {copied ? <Check size={15} /> : <Copy size={15} />}
               {copied ? 'Copied' : 'Copy email'}

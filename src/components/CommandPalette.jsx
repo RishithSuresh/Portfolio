@@ -5,16 +5,15 @@ import {
   Search,
   Compass,
   FolderGit2,
-  Moon,
-  Sun,
   Mail,
   Copy,
   Check,
-  Terminal,
+  Award,
+  Download,
+  Linkedin,
   ArrowUpRight
 } from 'lucide-react'
 import { profile, projects, getGithubUrl } from '../data/site'
-import { useTheme } from './ThemeProvider'
 
 export default function CommandPalette({ open, onClose }) {
   const [query, setQuery] = useState('')
@@ -23,7 +22,6 @@ export default function CommandPalette({ open, onClose }) {
   const inputRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
-  const { theme, toggleTheme } = useTheme()
 
   const goSection = id => {
     onClose()
@@ -39,19 +37,18 @@ export default function CommandPalette({ open, onClose }) {
 
   const items = useMemo(() => {
     const sections = [
-      { id: 'sec-about', label: 'Go to About', tag: '01 / ABOUT', icon: Compass, run: () => goSection('#about') },
+      { id: 'sec-about', label: 'Go to About Me', tag: '01 / ABOUT', icon: Compass, run: () => goSection('#about') },
       { id: 'sec-work', label: 'Go to Selected Work', tag: '02 / WORK', icon: FolderGit2, run: () => goSection('#work') },
       { id: 'sec-research', label: 'Go to Research Lab', tag: '03 / RESEARCH', icon: Compass, run: () => goSection('#research') },
       { id: 'sec-exp', label: 'Go to Experience & Skills', tag: '04 / JOURNEY', icon: Compass, run: () => goSection('#experience') },
-      { id: 'sec-certs', label: 'Go to Certifications', tag: '05 / CERTIFICATES', icon: FolderGit2, run: () => goSection('#certifications') },
-      { id: 'sec-term', label: 'Open Interactive Terminal', tag: 'SHELL', icon: Terminal, run: () => goSection('#terminal') },
-      { id: 'sec-contact', label: 'Go to Contact', tag: '06 / CONTACT', icon: Mail, run: () => goSection('#contact') }
+      { id: 'sec-certs', label: 'Go to Certifications Carousel', tag: '05 / CERTIFICATES', icon: Award, run: () => goSection('#certifications') },
+      { id: 'sec-contact', label: 'Go to Contact Me', tag: '06 / CONTACT', icon: Mail, run: () => goSection('#contact') }
     ]
 
     const projectItems = projects.map(p => ({
       id: `proj-${p.slug}`,
       label: p.title,
-      tag: `CASE STUDY · ${p.number}`,
+      tag: `${p.deployed ? 'LIVE · ' : ''}PROJECT ${p.number}`,
       icon: ArrowUpRight,
       run: () => {
         onClose()
@@ -61,12 +58,15 @@ export default function CommandPalette({ open, onClose }) {
 
     const actions = [
       {
-        id: 'act-theme',
-        label: theme === 'dark' ? 'Switch to Light Paper Theme' : 'Switch to Obsidian Dark Theme',
-        tag: 'APPEARANCE',
-        icon: theme === 'dark' ? Sun : Moon,
+        id: 'act-cv',
+        label: 'Download CV (PDF)',
+        tag: 'RESUME',
+        icon: Download,
         run: () => {
-          toggleTheme()
+          const a = document.createElement('a')
+          a.href = profile.cv
+          a.download = 'Rishith_Suresh_CV.pdf'
+          a.click()
           onClose()
         }
       },
@@ -94,10 +94,20 @@ export default function CommandPalette({ open, onClose }) {
           window.open(getGithubUrl(profile.github), '_blank', 'noopener,noreferrer')
           onClose()
         }
+      },
+      {
+        id: 'act-li',
+        label: 'Open LinkedIn Profile',
+        tag: 'EXTERNAL',
+        icon: Linkedin,
+        run: () => {
+          window.open(profile.linkedin, '_blank', 'noopener,noreferrer')
+          onClose()
+        }
       }
     ]
 
-    const all = [...actions, ...sections, ...projectItems]
+    const all = [...sections, ...actions, ...projectItems]
     const q = query.trim().toLowerCase()
     if (!q) return all
     return all.filter(
@@ -105,7 +115,7 @@ export default function CommandPalette({ open, onClose }) {
         item.label.toLowerCase().includes(q) ||
         item.tag.toLowerCase().includes(q)
     )
-  }, [query, theme, copied, location.pathname])
+  }, [query, copied, location.pathname])
 
   useEffect(() => {
     if (open) {
@@ -163,7 +173,7 @@ export default function CommandPalette({ open, onClose }) {
                 ref={inputRef}
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Jump to section, project, or toggle theme..."
+                placeholder="Jump to section, project, CV, or link..."
                 aria-label="Search commands"
               />
             </div>

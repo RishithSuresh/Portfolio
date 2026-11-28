@@ -7,31 +7,31 @@ import PortraitShowcase from './PortraitShowcase'
 const pillars = [
   {
     icon: BrainCircuit,
-    title: 'Multimodal AI & Vision',
-    text: 'Researching audio-visual deepfake detection (FF++, DF40) and Deep Kernel Learning presented at ICRET ’26.'
+    title: 'AI, Vision & Medical ML',
+    text: 'CNN/HOG Sign Language Recognition (~94–96%), ICRET ’26 Diabetic Retinopathy Deep Kernel Learning, and multimodal deepfake studies.'
   },
   {
     icon: Cpu,
-    title: 'Defense & Systems R&D',
-    text: 'Interning at LRDE · DRDO, collaborating with Unisys India on Windows auto-remediation, and building DietingDisk.'
+    title: 'Radar & Systems Engineering',
+    text: 'Radar Application intern at LRDE · DRDO, Windows Event Viewer auto-remediation with Unisys, and DietingDisk storage auditing.'
   },
   {
     icon: Code2,
-    title: 'Full-Stack & 3D Web',
-    text: 'Shipping live software with FastAPI + Flutter (MusicLens), Express + Neon Postgres (StudyFlow), and Three.js (Neruvo).'
+    title: 'Full-Stack, 3D & Blockchain',
+    text: 'Solidity + 16-page Grass-Roots marketplace, FastAPI + Flutter MusicLens (40+ audio features), Neruvo 3D, and StudyFlow.'
   },
   {
     icon: Glasses,
-    title: 'AR/VR & Campus Craft',
-    text: 'Chairing AR VR HUB BMSIT, mentoring VR game tooling workshops, competing in hackathons, and volunteering for CySecK CTFs.'
+    title: 'AR/VR Hub President & Campus',
+    text: 'Leading ARVR HUB BMSIT (Anveshana showcase, VR mentoring), CySecK Workshop Student Head, and 3rd Place in InCSEption & EmpireX.'
   }
 ]
 
 const facts = [
+  'CGPA 8.80 · BMSIT&M',
   'LRDE · DRDO Intern',
-  'ICRET ’26 Presenter',
-  'Unisys & IDRA Alumni',
-  'AR VR HUB Chair'
+  'ARVR HUB President',
+  'CySecK Student Head'
 ]
 
 export default function BentoIntro() {
@@ -60,10 +60,10 @@ export default function BentoIntro() {
               tangible software.
             </h3>
             <p>
-              Currently pursuing B.E. in Computer Science &amp; Engineering at BMSIT&amp;M (2023–2027)
-              in Bengaluru alongside a technical internship at LRDE · DRDO. Whether training multimodal
-              detectors, benchmarking CUDA &amp; transformer pipelines, or mentoring peers in AR/VR, I
-              love bridging algorithmic depth with clean interfaces.
+              Pursuing Computer Science &amp; Engineering at B.M.S. Institute of Technology and
+              Management (CGPA 8.80; St. Mary&apos;s International School: 12th 89.7%, 10th 93%). As
+              Radar Application Intern at LRDE · DRDO, Unisys student researcher, and President of
+              ARVR HUB BMSIT, I build across AI, computer vision, systems, and full-stack software.
             </p>
 
             <div className="about-fact-row">

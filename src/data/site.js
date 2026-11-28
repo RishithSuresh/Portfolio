@@ -2,14 +2,15 @@
 export const profile = {
   name: 'Rishith Suresh',
   shortName: 'rishith.',
-  role: 'CS & Engineering · LRDE DRDO Intern · Bengaluru',
-  tagline: 'Building multimodal AI, research systems, and full-stack software.',
+  role: 'CS & Engineering (CGPA 8.80) · LRDE DRDO Intern · ARVR HUB President',
+  tagline: 'Working on Radar Applications, Multimodal AI, and Full-Stack Systems.',
   photo: '/photo.jpg',
   intro:
-    'I am a B.E. Computer Science & Engineering student at BMSIT&M in Bengaluru (2023–2027), currently a technical intern at LRDE · DRDO and Chair of AR VR HUB BMSIT. From audio-visual deepfake detection and ICRET ’26 medical AI research to shipping live web & 3D software, I enjoy turning deep curiosity into working systems.',
+    'I am a B.E. Computer Science & Engineering student at B.M.S. Institute of Technology and Management, Bengaluru (CGPA 8.80), Radar Application Intern at LRDE · DRDO, and President of ARVR HUB BMSIT. From Unisys Windows auto-remediation and ICRET ’26 medical imaging research to full-stack AI apps, I enjoy building across theory and shipping code.',
   location: 'Bengaluru, India',
 
   email: 'rishithsuresh10@gmail.com',
+  phone: '+91 7892379634',
   github: 'https://github.com/RishithSuresh',
   linkedin: 'https://www.linkedin.com/in/rishith-suresh-10173nh/',
 
@@ -59,25 +60,25 @@ export const projects = [
     category: 'ENTERPRISE SYSTEMS · UNISYS',
     title: 'Rule-Based Auto Remediation',
     summary:
-      'Campus research system developed with Unisys India pairing Windows event log monitoring with deterministic recovery rules.',
+      'Windows Event Viewer remediation system created with Unisys to automate recovery for service failures, firewall rules & errors.',
     description:
-      'A Windows auto-remediation platform built in collaboration with Unisys India that pairs known system issue signatures, structured PowerShell remediation scripts, and SQLite event logging for repeatable diagnostics.',
-    highlights: ['Unisys Campus Research', 'PowerShell recovery', 'SQLite event audit'],
+      'Student researcher project with Unisys creating a rule-based remediation system for Windows Event Viewer to automate solutions across application errors, service failures, firewall issues, security events, and system-level incidents.',
+    highlights: ['Unisys Student Researcher', 'Windows Event Viewer', 'Automated rule engine'],
     deployed: '',
-    tags: ['Python', 'Windows', 'PowerShell', 'SQLite', 'Automation'],
+    tags: ['Python', 'Windows Event Viewer', 'PowerShell', 'SQLite', 'Automation'],
     image:
       'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85',
     featured: true,
     sections: [
       {
-        title: 'Structured Windows diagnostics',
+        title: 'Event-driven remediation',
         body:
-          'Eliminates slow manual troubleshooting of recurring Windows issues by matching event-log triggers against curated remediation rules.'
+          'Correlates Windows Event Viewer logs across application errors, service crashes, firewall events, and security warnings against deterministic rule definitions.'
       },
       {
-        title: 'End-to-end engineering',
+        title: 'Unisys research collaboration',
         body:
-          'Developed collaboratively with Unisys mentors, combining automated PowerShell recovery workflows with auditable execution logs and technical presentation.'
+          'Developed structured recovery workflows and auditable diagnostic logging during a seven-month campus research collaboration with Unisys India.'
       }
     ],
     links: [],
@@ -126,30 +127,30 @@ export const projects = [
     category: 'AUDIO AI · FLUTTER + FASTAPI',
     title: 'MusicLens',
     summary:
-      'Interactive visual music explainer and AI prompt-to-composition studio with a FastAPI engine and Flutter glass UI.',
+      'Interactive music analysis & procedural composition studio extracting 40+ audio features with 35% lower generation latency.',
     description:
-      'A full-stack audio analysis and music generation studio combining a FastAPI backend with a Flutter dashboard. Upload audio to visualize tempo, pitch curves, energy, and lyrics insights, or compose multi-track arrangements from text prompts with MIDI & MP3 export.',
-    highlights: ['Analyze & Compose modes', 'Piano-roll visualizer', 'Self-contained MP3/MIDI'],
+      'An interactive visual music analyzer and AI compositor built with FastAPI and Flutter. Extracts 40+ spectral, temporal, and harmonic features per track, generates 10,000+ unique procedural motifs via caching & rule heuristics, and cuts composition latency by 35% via async pipelining.',
+    highlights: ['40+ audio features', '10,000+ motifs · -35% latency', 'Analyze & Compose UI'],
     deployed: 'https://music-lens-red.vercel.app/',
-    tags: ['Flutter', 'Dart', 'FastAPI', 'Python', 'Audio DSP'],
+    tags: ['Flutter', 'Dart', 'FastAPI', 'Python', 'Async DSP'],
     image:
       'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85',
     featured: true,
     sections: [
       {
-        title: 'Analyze & Compose workflows',
+        title: '40+ spectral & harmonic features',
         body:
-          'Analyze mode decomposes uploaded tracks into tempo, pitch contours, spectral energy, and rule-based structural insights; Compose mode turns descriptive prompts into editable multi-track piano-roll arrangements.'
+          'The audio-analysis pipeline extracts 40+ spectral, temporal, and harmonic descriptors per uploaded track for conditioning and interactive piano-roll visualization.'
       },
       {
-        title: 'Self-contained audio pipeline',
+        title: '35% faster procedural composition',
         body:
-          'The FastAPI backend integrates DSP feature extraction, best-effort lyrics transcription, and a bundled MP3 encoder so previews and downloads work cleanly without external system ffmpeg dependencies.'
+          'Combines rule-based heuristics and motif caching (10,000+ unique motifs) with async processing and batching, cutting end-to-end composition latency by 35% alongside bundled MP3/MIDI export.'
       },
       {
-        title: 'Cross-platform Flutter frontend',
+        title: 'Cross-platform Flutter glass UI',
         body:
-          'Built around responsive glass cards and typed REST models (`audio_api_service.dart`), deployed live for instant browser exploration.'
+          'Delivers Analyze and Compose modes cleanly in Flutter Web, deployed live for direct audio exploration.'
       }
     ],
     links: [{ label: 'Launch MusicLens', url: 'https://music-lens-red.vercel.app/' }],
@@ -286,8 +287,96 @@ export const projects = [
   },
 
   {
-    slug: 'risklens',
+    slug: 'grass-roots',
     number: '09',
+    category: 'FULL STACK · SOLIDITY + SQL',
+    title: 'Grass-Roots (Farm to Fork)',
+    summary:
+      '16-page transparent produce pricing platform with 15+ relational tables, Solidity smart-contract payments & JWT security.',
+    description:
+      'A full-stack produce tracking marketplace featuring 16 pages, 8 REST API routes, 15+ relational tables managing 100+ crop listings, Solidity blockchain payments, dual-role JWT authentication, bcrypt password hashing, rate limiting, and CORS security.',
+    highlights: ['16 pages · 8 REST APIs', 'Solidity smart contracts', 'JWT + bcrypt security'],
+    deployed: '',
+    tags: ['HTML/CSS/JS', 'Solidity', 'SQL', 'JWT & bcrypt'],
+    image:
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85',
+    featured: false,
+    sections: [
+      {
+        title: 'Full-stack marketplace & Solidity',
+        body:
+          'Built 16 interactive views, 8 REST endpoints, and a normalized 15+ table database connecting farmers and retailers across 100+ tracked listings with Solidity-backed transactions.'
+      },
+      {
+        title: 'Defense-in-depth auth',
+        body:
+          'Secured dual farmer/retailer workflows with JWT role verification, bcrypt encryption, CORS hardening, rate limiting, and strict input validation.'
+      }
+    ],
+    links: [],
+    github: 'https://github.com/RishithSuresh/Grass-Roots'
+  },
+
+  {
+    slug: 'sign-language-recognition',
+    number: '10',
+    category: 'COMPUTER VISION · CNN + ML',
+    title: 'Sign Language Recognition',
+    summary:
+      'End-to-end real-time ASL recognition benchmarking CNN (~94–96% accuracy) against RF, SVM, and KNN in a Streamlit webcam UI.',
+    description:
+      'A complete ASL gesture recognition pipeline combining synthetic-data support, HOG feature extraction, CNN deep learning (~94–96% expected accuracy) vs. RF/SVM/KNN baselines (~84–89%), confusion matrices, and a live webcam Streamlit interface with FPS telemetry.',
+    highlights: ['CNN ~94–96% accuracy', 'RF / SVM / KNN (~84–89%)', 'Real-time Streamlit UI'],
+    deployed: '',
+    tags: ['Python', 'TensorFlow', 'CNN & HOG', 'Streamlit'],
+    image:
+      'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1400&q=85',
+    featured: false,
+    sections: [
+      {
+        title: 'Modular CV & evaluation pipeline',
+        body:
+          'Covers dataset loading, augmentation, HOG feature extraction, multi-model orchestration, and per-class evaluation with training curves and confusion matrices.'
+      },
+      {
+        title: 'Real-time Streamlit inference',
+        body:
+          'Streams live webcam frames with live model switching, confidence percentages, FPS readouts, and instant screenshot capture.'
+      }
+    ],
+    links: [],
+    github: 'https://github.com/RishithSuresh/Sign-Language-Recognition-System'
+  },
+
+  {
+    slug: 'threat-analyzer',
+    number: '11',
+    category: 'FINTECH SECURITY · WEB',
+    title: 'Threat Analyzer (AML)',
+    summary:
+      'Processed 300 banking transactions across 6 REST APIs and 3 configurable rules ($100K threshold & 24h alerts).',
+    description:
+      'AI-powered anti-money-laundering risk profiling platform analyzing 300 transactions to flag structuring, layering, and spider-graph flows using 6 REST APIs (uploads, alerts, patterns, CSV exports) and 3 configurable rules including $100K and 24-hour velocity thresholds.',
+    highlights: ['300 tx analyzed', '6 REST API endpoints', '$100K & 24h AML rules'],
+    deployed: '',
+    tags: ['JavaScript', 'REST APIs', 'AML Rules', 'Risk Scoring'],
+    image:
+      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=85',
+    featured: false,
+    sections: [
+      {
+        title: 'Rule-based AML profiling',
+        body:
+          'Evaluates structuring, $100K single-transfer spikes, and 24-hour burst frequencies across 300 financial transactions with exportable CSV intelligence summaries.'
+      }
+    ],
+    links: [],
+    github: 'https://github.com/RishithSuresh/Threat-Analyzer'
+  },
+
+  {
+    slug: 'risklens',
+    number: '12',
     category: 'DATA SCIENCE · CAPSTONE',
     title: 'RiskLens — Credit Default ML',
     summary:
@@ -309,108 +398,33 @@ export const projects = [
     ],
     links: [],
     github: 'https://github.com/RishithSuresh/RiskLens'
-  },
-
-  {
-    slug: 'bloomsight',
-    number: '10',
-    category: 'SECURITY · CRYPTOGRAPHY',
-    title: 'BloomSight Visual Crypto',
-    summary:
-      'Zero-dependency Python HTTP visual cryptography application splitting secrets into visual share overlays.',
-    description:
-      'A visual cryptography showcase running on Python’s standard-library HTTP server with a browser UI demonstrating secret-sharing image reconstruction.',
-    highlights: ['Stdlib HTTP server', 'Visual shares', 'Zero dependencies'],
-    deployed: '',
-    tags: ['Python', 'Cryptography', 'HTTP Server', 'Web UI'],
-    image:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=85',
-    featured: false,
-    sections: [
-      {
-        title: 'Visual secret sharing',
-        body:
-          'Demonstrates how encoded visual shares appear indistinguishable from static noise individually until overlaid in the browser.'
-      }
-    ],
-    links: [],
-    github: 'https://github.com/RishithSuresh/BloomSight'
-  },
-
-  {
-    slug: 'threat-analyzer',
-    number: '11',
-    category: 'FINTECH SECURITY · WEB',
-    title: 'Threat Analyzer (AML)',
-    summary:
-      'Anti-money-laundering analytics UI mapping structuring, layering, and cross-border spider graphs across bank accounts.',
-    description:
-      'An investigative analytics dashboard built to flag suspicious AML typologies—including smurfing, five-layer laundering trails, and shell-company transfers—via interactive network graphs.',
-    highlights: ['5-layer trail map', 'Customer risk scoring', 'Spider graph view'],
-    deployed: '',
-    tags: ['JavaScript', 'Network Graphs', 'Risk Scoring', 'Analytics'],
-    image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=85',
-    featured: false,
-    sections: [
-      {
-        title: 'Laundering topology detection',
-        body:
-          'Visualizes placement, structuring, layering, cross-border hops, and integration across customer accounts with exportable network snapshots.'
-      }
-    ],
-    links: [],
-    github: 'https://github.com/RishithSuresh/Threat-Analyzer'
-  },
-
-  {
-    slug: 'lifequest',
-    number: '12',
-    category: 'CREATIVE TECH · 3D UI',
-    title: 'LifeQuest',
-    summary:
-      'Gamified productivity dashboard built with Next.js App Router, Tailwind v4, Supabase, GSAP, and Three.js.',
-    description:
-      'A stylized habit and productivity platform blending Next.js App Router and Supabase auth/migrations with Three.js visuals, Framer Motion, and GSAP choreography.',
-    highlights: ['Next.js + Supabase', 'GSAP + Three.js', 'Gamified workflows'],
-    deployed: '',
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Three.js', 'GSAP'],
-    image:
-      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85',
-    featured: false,
-    sections: [
-      {
-        title: 'Interactive architecture',
-        body:
-          'Combines persistent PostgreSQL state in Supabase with hardware-accelerated Three.js and GSAP transitions.'
-      }
-    ],
-    links: [],
-    github: 'https://github.com/RishithSuresh/LifeQuest'
   }
 ];
 
 export const researchPapers = [
   {
+    title: 'Deep Kernel Learning for Diabetic Retinopathy Detection Using Retinal Fundus Images',
+    venue: '17th International Conference on Recent Engineering and Technology (ICRET 2026)',
+    summary:
+      'Presented clinical medical imaging research investigating hybrid deep kernel representations on retinal fundus scans.',
+    status: 'PRESENTED · MAY 2026',
+    url: '/certificates/icret-2026-deep-kernel.jpeg'
+  },
+  {
     title: 'Multimodal Deepfake Detection',
-    venue: 'Research paper / In preparation',
-    summary: 'Audio-visual fusion for detecting manipulated media across diverse datasets.',
+    venue: 'Cross-Dataset Audio-Visual Fusion Study',
+    summary:
+      'Investigating face-region spatial features, temporal sampling, and acoustic cues across FaceForensics++, DF40, Celeb-DF, and SDFDC.',
     status: 'IN PROGRESS',
-    url: ''
+    url: '/projects/multimodal-deepfake-detection'
   },
   {
-    title: 'Add your next paper',
-    venue: 'Conference, journal or preprint',
-    summary: 'Use this slot for a published paper, preprint, poster or technical report.',
-    status: 'ADD PAPER',
-    url: ''
-  },
-  {
-    title: 'Add another investigation',
-    venue: 'Research project',
-    summary: 'A second space for documenting a question, methodology and key findings.',
-    status: 'ADD PAPER',
-    url: ''
+    title: 'Rule-Based Auto Remediation for Known Issues',
+    venue: 'Unisys India Campus Research Collaboration',
+    summary:
+      'Structured Windows event monitoring paired with deterministic signature rules and automated PowerShell recovery workflows.',
+    status: 'RECOGNIZED · 2026',
+    url: '/projects/rule-based-auto-remediation'
   }
 ];
 
@@ -601,85 +615,94 @@ export const certifications = [
 
 export const experience = [
   {
-    period: 'Aug 2026 — Present',
-    role: 'Intern',
+    period: 'Sept 2026 — Dec 2026',
+    role: 'Intern (Radar Application)',
     organization: 'LRDE · DRDO',
     detail:
-      'Currently undertaking a technical internship at the Electronics and Radar Development Establishment (LRDE), DRDO, Bengaluru. Add your specific team, technologies and responsibilities here.'
+      'Working on Radar Applications at the Electronics and Radar Development Establishment (LRDE), DRDO in Bengaluru.'
   },
   {
     period: 'Jul 2026 — Sep 2026',
     role: 'Data Science & AI Trainee',
     organization: 'India Data Research Academy (IDRA)',
     detail:
-      'Completed a structured Data Science and Artificial Intelligence training and internship program combining academic sessions, practical learning activities, and project-based work.'
+      'Completed structured Data Science & AI training and supervised capstone modeling on imbalanced risk analytics.'
   },
   {
-    period: 'Dec 2025 — Jul 2026',
-    role: 'Student Research Project',
-    organization: 'Unisys India',
+    period: 'Jan 2026 — Jul 2026',
+    role: 'Student Researcher',
+    organization: 'UNISYS India',
     detail:
-      'Collaborated with a team on Rule-Based Auto Remediation for Known Issues, a Windows-focused application exploring known-issue identification, remediation workflows and system event logging.'
+      'Created a rule-based remediation system for Windows Event Viewer to automate solutions for application errors, service failures, firewall issues, security events, and system-related incidents.'
   },
   {
-    period: 'Nov 2024 — Sep 2026',
-    role: 'Chair',
-    organization: 'AR VR HUB BMSIT',
+    period: 'Apr 2025 — Present',
+    role: 'President',
+    organization: 'ARVR HUB · BMSIT',
     detail:
-      'Coordinated workshops and training sessions to elevate AR/VR expertise within college and mentored students in the field of VR gaming tools.'
+      'Coordinated workshops and training sessions to elevate AR/VR expertise within college, showcased club technology at Anveshana, and mentored students in VR gaming tools.'
   },
   {
-    period: '2023 — 2027',
-    role: 'B.E. Computer Science & Engineering',
-    organization: 'BMS Institute of Technology and Management',
+    period: 'Nov 2024 — Apr 2025',
+    role: 'Chief Secretary',
+    organization: 'ARVR HUB · BMSIT',
     detail:
-      'Pursuing an undergraduate degree in Computer Science and Engineering, with interests in artificial intelligence, machine learning, software development and research.'
+      'Coordinated and organized all club event documentation and collaborated with IEEE AESS to organise the mARtian AESSence Event.'
+  },
+  {
+    period: 'Sept 2023 — Present',
+    role: 'B.E. Computer Science & Engineering · CGPA 8.80',
+    organization: 'BMS Institute of Technology and Management, Bengaluru',
+    detail:
+      'Pursuing undergraduate CSE (following Class 12 — 89.7% and Class 10 — 93% at St. Mary’s International School, Chikmagaluru) while leading technical research and student initiatives.'
   }
 ];
 
 export const skills = [
   {
-    group: 'Programming Languages',
+    group: 'Languages & Databases',
     items: [
-      'C',
       'Python',
-      'SQL',
-      'C++',
+      'C',
       'Java',
-      'R'
+      'Solidity',
+      'SQL',
+      'MongoDB'
     ]
   },
   {
-    group: 'AI & Research',
+    group: 'AI, ML & Libraries',
     items: [
-      'Machine Learning',
-      'Deep Learning',
-      'Computer Vision',
-      'Neural Network',
-      'Audio Processing',
-      'Multimodal Learning'
+      'PyTorch',
+      'TensorFlow',
+      'Scikit-learn',
+      'Pandas',
+      'NumPy',
+      'Matplotlib',
+      'NLP & Computer Vision'
     ]
   },
   {
-    group: 'Development',
+    group: 'Full-Stack & Mobile',
     items: [
+      'HTML / CSS / JS',
       'React',
-      'Flutter',
       'Node.js',
-      'Express',
-      'REST APIs'
+      'Express.js',
+      'Flutter',
+      'FastAPI'
     ]
   },
   {
-    group: 'Databases & Tools',
+    group: 'Design, 3D & Engineering Tools',
     items: [
-      'MySQL',
-      'SQLite',
-      'MongoDB',
-      'Git',
-      'GitHub',
-      'PowerBI',
-      'PowerShell'
+      'Blender',
+      'Unity',
+      'Figma',
+      'Power BI',
+      'Jupyter Notebook',
+      'Android Studio',
+      'Arduino IDE'
     ]
   }
 ];
@@ -704,25 +727,25 @@ export const terminalCommands = {
     `${profile.name} — ${profile.role} · ${profile.location}`,
 
   about:
-    'Rishith Suresh — B.E. CSE (2023–2027) at BMSIT&M, Bengaluru. Technical Intern at LRDE · DRDO, Chair of AR VR HUB BMSIT, former IDRA & Unisys India campus research contributor.',
+    'Rishith Suresh — B.E. CSE (2023–2027, CGPA 8.80) at BMSIT&M, Bengaluru. Radar Application Intern at LRDE · DRDO, ARVR HUB President, former IDRA & Unisys India student researcher.',
 
   projects:
-    'Featured projects: Multimodal Deepfake Detection, Rule-Based Auto Remediation, LexiFix AI, MusicLens, Neruvo and PitchPulse (plus StudyFlow & DietingDisk).',
+    'Featured projects: Grass-Roots, MusicLens, Threat Analyzer, Sign Language Recognition, Multimodal Deepfake Detection, and Rule-Based Auto Remediation (plus StudyFlow & DietingDisk).',
 
   research:
     'Research highlights: Audio-visual multimodal deepfake detection and ICRET 2026 presentation on Deep Kernel Learning for Diabetic Retinopathy.',
 
   skills:
-    'Explore the Skills section for my programming languages, AI/ML interests, development technologies and tools.',
+    'Explore the Skills section for my programming languages, AI/ML frameworks, web/app technologies, and 3D/embedded tools.',
 
   experience:
-    'Experience: Intern at LRDE · DRDO; Data Science & AI Trainee at IDRA; Unisys India campus research; Chair at AR VR HUB BMSIT; B.E. CSE at BMSIT&M.',
+    'Experience: Radar Application Intern at LRDE · DRDO (Sept–Dec 2026); Data Science & AI Trainee at IDRA; Student Researcher at Unisys India; ARVR HUB President & Chief Secretary; B.E. CSE at BMSIT&M (CGPA 8.80).',
 
   github:
     `GitHub profile: ${getGithubUrl(profile.github)}`,
 
   contact:
-    `Email: ${profile.email} · Based in ${profile.location}`,
+    `Email: ${profile.email} · Phone: ${profile.phone} · Based in ${profile.location}`,
 
   clear: ''
 };

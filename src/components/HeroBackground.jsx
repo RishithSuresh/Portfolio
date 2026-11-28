@@ -265,26 +265,32 @@ export default function HeroBackground() {
         {
           x: width * (0.2 + Math.sin(time * 0.26) * 0.09),
           y: height * (0.3 + Math.cos(time * 0.22) * 0.08),
-          r: Math.max(width, height) * 0.35,
-          rgba: 'rgba(131, 197, 190, 0.28)'
+          r: Math.max(width, height) * 0.36,
+          rgba: 'rgba(131, 197, 190, 0.34)'
         },
         {
           x: width * (0.8 + Math.cos(time * 0.24) * 0.09),
           y: height * (0.32 + Math.sin(time * 0.25) * 0.09),
-          r: Math.max(width, height) * 0.33,
-          rgba: 'rgba(255, 221, 210, 0.45)'
+          r: Math.max(width, height) * 0.34,
+          rgba: 'rgba(255, 221, 210, 0.52)'
         },
         {
           x: width * (0.5 + Math.sin(time * 0.19 + 1.2) * 0.13),
           y: height * (0.68 + Math.cos(time * 0.22) * 0.08),
-          r: Math.max(width, height) * 0.3,
-          rgba: 'rgba(255, 125, 0, 0.09)'
+          r: Math.max(width, height) * 0.32,
+          rgba: 'rgba(255, 125, 0, 0.12)'
         },
         {
           x: width * (0.62 + Math.cos(time * 0.18) * 0.1),
           y: height * (0.2 + Math.sin(time * 0.24) * 0.07),
+          r: Math.max(width, height) * 0.26,
+          rgba: 'rgba(0, 109, 119, 0.15)'
+        },
+        {
+          x: width * (0.34 + Math.sin(time * 0.21 + 2.4) * 0.08),
+          y: height * (0.72 + Math.cos(time * 0.18) * 0.07),
           r: Math.max(width, height) * 0.24,
-          rgba: 'rgba(0, 109, 119, 0.12)'
+          rgba: 'rgba(226, 149, 120, 0.2)'
         }
       ]
       blooms.forEach(b => drawBloom(b.x, b.y, b.r, b.rgba))

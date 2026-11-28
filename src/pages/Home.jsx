@@ -26,7 +26,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
           >
-            LRDE · DRDO Intern · B.E. CSE &apos;27
+            LRDE · DRDO Intern · Radar &amp; AI Systems
           </motion.span>
 
           <motion.div
@@ -44,7 +44,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.16 }}
           >
-            BMSIT&amp;M · BENGALURU · AR/VR CHAIR
+            B.E. CSE (CGPA 8.80) · ARVR HUB PRESIDENT · BENGALURU
           </motion.span>
 
           <motion.p
@@ -53,9 +53,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.22 }}
           >
-            Computer Science engineer at <strong>BMSIT&amp;M</strong> &amp; technical intern at{' '}
-            <strong>LRDE · DRDO</strong> — building multimodal AI, ICRET &apos;26 research, and
-            expressive software.
+            CS engineer at <strong>BMSIT&amp;M</strong> working on Radar Applications at{' '}
+            <strong>LRDE · DRDO</strong> — building multimodal AI, Solidity &amp; full-stack
+            software.
           </motion.p>
 
           <motion.div
