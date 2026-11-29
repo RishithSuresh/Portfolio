@@ -1,6 +1,8 @@
 import { useTheme } from './ThemeProvider'
 import { SeasonalHeadgear } from './SeasonalGear'
 
+// Note: Outer positioning <g transform="translate(...)"> is ALWAYS kept separate from
+// inner <g className="anim-..."> so CSS keyframe transforms never overwrite translate().
 const VARIANTS = {
   // 1. Season-reactive Desk / Campfire / Garden / Ukulele Performer (About card rim)
   laptop: {
@@ -13,8 +15,10 @@ const VARIANTS = {
               <circle cx="-4" cy="-20" r="3.8" fill="#ff7d00" stroke="#001524" strokeWidth="1.25" />
               <SeasonalHeadgear season="winter" x={-4} y={-20} r={3.8} neck />
               <path d="M-4 -16 L-5 -2 L1 0 L4 2 M-5 -2 L-9 2" className="stick-limb" />
-              <path d="M-4 -12 L4 -10 L8 -12" className="stick-limb anim-type" />
-              <path d="M-4 -10 L3 -8 L7 -10" className="stick-limb anim-type-alt" />
+              <g transform="translate(-4, -12)">
+                <path d="M0 0 L8 2 L12 0" className="stick-limb anim-type" />
+                <path d="M0 2 L7 4 L11 2" className="stick-limb anim-type-alt" />
+              </g>
             </g>
             <g transform="translate(13, 0)">
               <line x1="-4" y1="0" x2="4" y2="0" stroke="#78290f" strokeWidth="1.8" strokeLinecap="round" />
@@ -35,9 +39,11 @@ const VARIANTS = {
               <rect x="7" y="-12" width="5.5" height="4.2" rx="1" fill="#48cae4" stroke="#006d77" strokeWidth="0.9" />
             </g>
             <line x1="13" y1="-9" x2="14" y2="-4" stroke="#48cae4" strokeWidth="1.2" className="anim-drop-fall" />
-            <g transform="translate(16, 0)" className="anim-bloom-grow">
-              <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
-              <circle cx="0" cy="-9" r="2.4" fill="#f9a8c9" />
+            <g transform="translate(16, 0)">
+              <g className="anim-bloom-grow">
+                <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
+                <circle cx="0" cy="-9" r="2.4" fill="#f9a8c9" />
+              </g>
             </g>
           </>
         )
@@ -50,7 +56,9 @@ const VARIANTS = {
               <SeasonalHeadgear season="summer" x={0} y={-21} r={3.9} />
               <path d="M0 -17 L0 -1 L8 0 M0 -1 L-4 7" className="stick-limb anim-kick-soft" />
               <path d="M0 -12 L-6 -8 L-2 -5" className="stick-limb" />
-              <path d="M0 -12 L7 -6" className="stick-limb anim-strum" />
+              <g transform="translate(0, -12)">
+                <path d="M0 0 L7 6" className="stick-limb anim-strum" />
+              </g>
               <ellipse cx="2" cy="-7" rx="5.5" ry="3" transform="rotate(-18 2 -7)" fill="#e29578" stroke="#78290f" strokeWidth="1" />
             </g>
             <text x="-11" y="-29" className="stick-note anim-note-float">♫</text>
@@ -90,9 +98,13 @@ const VARIANTS = {
             <circle cx="0" cy="-22" r="3.8" fill="#bde4f7" stroke="#001524" strokeWidth="1.25" />
             <SeasonalHeadgear season="winter" x={0} y={-22} r={3.8} neck />
             <path d="M0 -18 L0 -6" className="stick-limb" />
-            <path d="M0 -6 L-7 0 M0 -6 L7 0" className="stick-limb anim-kick-soft" />
-            <path d="M0 -15 L-9 -20" className="stick-limb anim-sweep-glass" />
-            <path d="M0 -15 L9 -20" className="stick-limb anim-sweep-glass" />
+            <g transform="translate(0, -6)">
+              <path d="M0 0 L-7 6 M0 0 L7 6" className="stick-limb anim-kick-soft" />
+            </g>
+            <g transform="translate(0, -15)">
+              <path d="M0 0 L-9 -5" className="stick-limb anim-sweep-glass" />
+              <path d="M0 0 L9 -5" className="stick-limb anim-sweep-glass" />
+            </g>
             <circle cx="-11" cy="-24" r="1.4" fill="#ffffff" className="anim-twinkle" />
             <circle cx="11" cy="-25" r="1.4" fill="#8ecae6" className="anim-twinkle-delay" />
           </g>
@@ -103,8 +115,7 @@ const VARIANTS = {
           <g className="anim-levitate">
             <circle cx="0" cy="-22" r="3.8" fill="#ffb703" stroke="#001524" strokeWidth="1.25" />
             <SeasonalHeadgear season="summer" x={0} y={-22} r={3.8} />
-            <path d="M0 -18 L0 -6 L-8 -2 L0 0 L8 -2 L0 -6" className="stick-limb" />
-            <path d="M0 -14 L-7 -9 L-4 -5 M0 -14 L7 -9 L4 -5" className="stick-limb" />
+            <path d="M0 -18 L0 -6 L-8 -2 L0 0 L8 -2 L0 -6 M0 -14 L-7 -9 L-4 -5 M0 -14 L7 -9 L4 -5" className="stick-limb" />
             <circle cx="-12" cy="-24" r="1.7" fill="#ffb703" className="anim-twinkle" />
             <circle cx="12" cy="-24" r="1.7" fill="#00a8e8" className="anim-twinkle-delay" />
           </g>
@@ -115,8 +126,7 @@ const VARIANTS = {
           <g className="anim-levitate">
             <circle cx="0" cy="-22" r="3.8" fill="#e76f51" stroke="#001524" strokeWidth="1.25" />
             <SeasonalHeadgear season="autumn" x={0} y={-22} r={3.8} neck />
-            <path d="M0 -18 L0 -6 L-8 -2 L0 0 L8 -2 L0 -6" className="stick-limb" />
-            <path d="M0 -14 L-7 -9 L-4 -5 M0 -14 L7 -9 L4 -5" className="stick-limb" />
+            <path d="M0 -18 L0 -6 L-8 -2 L0 0 L8 -2 L0 -6 M0 -14 L-7 -9 L-4 -5 M0 -14 L7 -9 L4 -5" className="stick-limb" />
             <ellipse cx="-11" cy="-23" rx="2.2" ry="1.1" fill="#f4a261" className="anim-twinkle" />
             <ellipse cx="11" cy="-24" rx="2.2" ry="1.1" fill="#9b2226" className="anim-twinkle-delay" />
           </g>
@@ -126,8 +136,7 @@ const VARIANTS = {
         <g className="anim-levitate">
           <circle cx="0" cy="-22" r="3.8" fill="#83c5be" stroke="#001524" strokeWidth="1.25" />
           <SeasonalHeadgear season="spring" x={0} y={-22} r={3.8} />
-          <path d="M0 -18 L0 -6 L-8 -2 L0 0 L8 -2 L0 -6" className="stick-limb" />
-          <path d="M0 -14 L-7 -9 L-4 -5 M0 -14 L7 -9 L4 -5" className="stick-limb" />
+          <path d="M0 -18 L0 -6 L-8 -2 L0 0 L8 -2 L0 -6 M0 -14 L-7 -9 L-4 -5 M0 -14 L7 -9 L4 -5" className="stick-limb" />
           <circle cx="-11" cy="-22" r="1.7" fill="#f9a8c9" className="anim-twinkle" />
           <circle cx="11" cy="-24" r="1.7" fill="#52b788" className="anim-twinkle-delay" />
         </g>
@@ -156,9 +165,11 @@ const VARIANTS = {
         {season === 'winter' ? (
           <circle cx="14" cy="0" r="1.6" fill="#ffffff" stroke="#8ecae6" strokeWidth="0.6" />
         ) : season === 'spring' ? (
-          <g transform="translate(-9, -31)" className="anim-butterfly-flap">
-            <ellipse cx="-1.5" cy="0" rx="1.8" ry="1.2" fill="#f9a8c9" />
-            <ellipse cx="1.5" cy="0" rx="1.8" ry="1.2" fill="#ffb703" />
+          <g transform="translate(-9, -31)">
+            <g className="anim-butterfly-flap">
+              <ellipse cx="-1.5" cy="0" rx="1.8" ry="1.2" fill="#f9a8c9" />
+              <ellipse cx="1.5" cy="0" rx="1.8" ry="1.2" fill="#ffb703" />
+            </g>
           </g>
         ) : season === 'autumn' ? (
           <ellipse cx="13" cy="-1" rx="2.4" ry="1.2" fill="#e76f51" />
@@ -169,7 +180,7 @@ const VARIANTS = {
     )
   },
 
-  // 4. Season-reactive Spinner (Ice Yo-yo / Kite Reel / Sun Diabolo / Swinging Acorn)
+  // 4. Season-reactive Spinner (Ice Yo-yo / Kite Reel / Sun Diabolo / Swinging Lantern)
   yoyo: {
     viewBox: '-18 -36 38 52',
     render: season => (
@@ -180,16 +191,20 @@ const VARIANTS = {
         {season === 'autumn' ? (
           <g transform="translate(0, -16)">
             <path d="M0 0 L8 -2" className="stick-limb" />
-            <g transform="translate(8, -2)" className="anim-lantern-swing">
-              <line x1="0" y1="0" x2="0" y2="9" className="stick-line" />
-              <rect x="-2.4" y="9" width="4.8" height="5.5" rx="1" fill="#ffb703" stroke="#78290f" strokeWidth="0.9" />
+            <g transform="translate(8, -2)">
+              <g className="anim-lantern-swing">
+                <line x1="0" y1="0" x2="0" y2="9" className="stick-line" />
+                <rect x="-2.4" y="9" width="4.8" height="5.5" rx="1" fill="#ffb703" stroke="#78290f" strokeWidth="0.9" />
+              </g>
             </g>
           </g>
         ) : season === 'spring' ? (
           <g transform="translate(0, -16)">
             <path d="M0 0 L8 -6" className="stick-limb anim-yoyo-wrist" />
             <line x1="8" y1="-6" x2="14" y2="-22" className="stick-line" />
-            <path d="M14 -27 L17 -22 L14 -17 L11 -22 Z" fill="#f472a4" stroke="#001524" strokeWidth="0.8" className="anim-kite-bob" />
+            <g transform="translate(14, -22)">
+              <path d="M0 -5 L3 0 L0 5 L-3 0 Z" fill="#f472a4" stroke="#001524" strokeWidth="0.8" className="anim-kite-bob" />
+            </g>
           </g>
         ) : (
           <>
@@ -238,9 +253,11 @@ const VARIANTS = {
             <SeasonalHeadgear season="spring" x={0} y={-20} r={3.9} />
             <path d="M0 -16 L0 0 M0 0 L-7 2" className="stick-limb" />
             <path d="M0 0 L3 9" className="stick-limb anim-kick-seated" />
-            <g transform="translate(0, -11)" className="anim-net-sweep">
-              <path d="M0 0 L9 -8" className="stick-limb" />
-              <ellipse cx="12" cy="-10" rx="3.4" ry="2" transform="rotate(-30 12 -10)" fill="rgba(255,214,226,0.4)" stroke="#78290f" strokeWidth="1" />
+            <g transform="translate(0, -11)">
+              <g className="anim-net-sweep">
+                <path d="M0 0 L9 -8" className="stick-limb" />
+                <ellipse cx="12" cy="-10" rx="3.4" ry="2" transform="rotate(-30 12 -10)" fill="rgba(255,214,226,0.4)" stroke="#78290f" strokeWidth="1" />
+              </g>
             </g>
           </g>
         )
@@ -281,9 +298,11 @@ const VARIANTS = {
             <circle cx="0" cy="-25" r="3.7" fill="#bde4f7" stroke="#001524" strokeWidth="1.25" />
             <SeasonalHeadgear season="winter" x={0} y={-25} r={3.7} />
             <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L-6 -10" className="stick-limb" />
-            <g transform="translate(0, -16)" className="anim-shovel-arm">
-              <path d="M0 0 L9 -2" className="stick-limb" />
-              <line x1="7" y1="-4" x2="14" y2="3" className="stick-prop" />
+            <g transform="translate(0, -16)">
+              <g className="anim-shovel-arm">
+                <path d="M0 0 L9 -2" className="stick-limb" />
+                <line x1="7" y1="-4" x2="14" y2="3" className="stick-prop" />
+              </g>
             </g>
             <circle cx="14" cy="-8" r="1.6" fill="#ffffff" className="anim-snow-puff-a" />
           </>
@@ -298,9 +317,11 @@ const VARIANTS = {
               <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L8 -12" className="stick-limb" />
               <rect x="8" y="-14" width="5" height="4" rx="1" fill="#48cae4" stroke="#006d77" strokeWidth="0.9" />
             </g>
-            <g transform="translate(15, 0)" className="anim-bloom-grow">
-              <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
-              <circle cx="0" cy="-9" r="2.2" fill="#f9a8c9" />
+            <g transform="translate(15, 0)">
+              <g className="anim-bloom-grow">
+                <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
+                <circle cx="0" cy="-9" r="2.2" fill="#f9a8c9" />
+              </g>
             </g>
           </>
         )
@@ -311,9 +332,11 @@ const VARIANTS = {
             <circle cx="0" cy="-25" r="3.7" fill="#e29578" stroke="#001524" strokeWidth="1.25" />
             <SeasonalHeadgear season="autumn" x={0} y={-25} r={3.7} />
             <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L-6 -10" className="stick-limb" />
-            <g className="anim-rake-sweep">
-              <path d="M0 -16 L8 -10" className="stick-limb" />
-              <line x1="3" y1="-15" x2="13" y2="0" className="stick-prop" />
+            <g transform="translate(0, -16)">
+              <g className="anim-rake-sweep">
+                <path d="M0 0 L8 6" className="stick-limb" />
+                <line x1="3" y1="1" x2="13" y2="16" className="stick-prop" />
+              </g>
             </g>
             <ellipse cx="13" cy="-1" rx="2.5" ry="1.3" fill="#e76f51" />
           </>
@@ -351,9 +374,11 @@ const VARIANTS = {
         </g>
         {season === 'winter' && <circle cx="23" cy="-31" r="1.5" fill="#e0f4fc" className="anim-twinkle" />}
         {season === 'spring' && (
-          <g transform="translate(22, -31)" className="anim-butterfly-flap">
-            <ellipse cx="-1.5" cy="0" rx="1.6" ry="1.1" fill="#f9a8c9" />
-            <ellipse cx="1.5" cy="0" rx="1.6" ry="1.1" fill="#ffb703" />
+          <g transform="translate(22, -31)">
+            <g className="anim-butterfly-flap">
+              <ellipse cx="-1.5" cy="0" rx="1.6" ry="1.1" fill="#f9a8c9" />
+              <ellipse cx="1.5" cy="0" rx="1.6" ry="1.1" fill="#ffb703" />
+            </g>
           </g>
         )}
         {season === 'summer' && <circle cx="23" cy="-31" r="2.2" fill="#ffb703" className="anim-twinkle" />}
@@ -370,8 +395,7 @@ const VARIANTS = {
         <g className="anim-skate-crouch">
           <circle cx="0" cy="-26" r="3.7" fill="#ff7d00" stroke="#001524" strokeWidth="1.25" />
           <SeasonalHeadgear season={season} x={0} y={-26} r={3.7} neck />
-          <path d="M0 -22 L-1 -10 L-6 -5 L-6 -3 M-1 -10 L6 -5 L6 -3" className="stick-limb" />
-          <path d="M0 -18 L-9 -22 M0 -18 L9 -14" className="stick-limb" />
+          <path d="M0 -22 L-1 -10 L-6 -5 L-6 -3 M-1 -10 L6 -5 L6 -3 M0 -18 L-9 -22 M0 -18 L9 -14" className="stick-limb" />
         </g>
         <path
           d={season === 'winter' ? 'M-14 -4 Q-11 -1 -7 -1 L7 -1 Q11 -1 14 -4' : 'M-13 -2 Q0 2 13 -3'}
@@ -392,11 +416,13 @@ const VARIANTS = {
         return (
           <>
             <circle cx="0" cy="-6" r="1.7" fill="#fb8500" />
-            <g transform="translate(0, -6)" className="anim-tarzan-swing">
-              <line x1="0" y1="0" x2="0" y2="48" className="stick-line" />
-              <circle cx="4" cy="48" r="3.7" fill="#0096c7" stroke="#001524" strokeWidth="1.25" />
-              <SeasonalHeadgear season="summer" x={4} y={48} r={3.7} />
-              <path d="M4 52 L4 66 M4 66 L-1 72 M4 66 L10 70 M4 56 L0 46" className="stick-limb" />
+            <g transform="translate(0, -6)">
+              <g className="anim-tarzan-swing">
+                <line x1="0" y1="0" x2="0" y2="48" className="stick-line" />
+                <circle cx="4" cy="48" r="3.7" fill="#0096c7" stroke="#001524" strokeWidth="1.25" />
+                <SeasonalHeadgear season="summer" x={4} y={48} r={3.7} />
+                <path d="M4 52 L4 66 M4 66 L-1 72 M4 66 L10 70 M4 56 L0 46" className="stick-limb" />
+              </g>
             </g>
           </>
         )
@@ -439,15 +465,14 @@ const VARIANTS = {
     }
   },
 
-  // 10. Push-up / Plank athlete with seasonal props
+  // 10. Push-up / Plank athlete
   pushup: {
     viewBox: '-22 -24 44 28',
     render: season => (
       <g className="anim-pushup-body">
         <circle cx="-11" cy="-12" r="3.6" fill="#e29578" stroke="#001524" strokeWidth="1.2" />
         <SeasonalHeadgear season={season} x={-11} y={-12} r={3.6} />
-        <path d="M-9 -9 L13 -1 L16 0" className="stick-limb" />
-        <path d="M-7 -8 L-9 -4 L-8 0" className="stick-limb" />
+        <path d="M-9 -9 L13 -1 L16 0 M-7 -8 L-9 -4 L-8 0" className="stick-limb" />
       </g>
     )
   },
@@ -460,14 +485,18 @@ const VARIANTS = {
         return (
           <>
             <path d="M-5 0 L-1 -9 L4 -9 L6 0" className="stick-limb" />
-            <g transform="translate(1, -9)" className="anim-shovel-body">
-              <path d="M0 0 L0 -13" className="stick-limb" />
-              <circle cx="0" cy="-17" r="3.8" fill="#006d77" stroke="#001524" strokeWidth="1.2" />
-              <SeasonalHeadgear season="winter" x={0} y={-17} r={3.8} neck />
-              <g className="anim-shovel-arm">
-                <path d="M0 -9 L8 -4" className="stick-limb" />
-                <line x1="6" y1="-8" x2="14" y2="2" className="stick-prop" />
-                <path d="M13 1 L17 4 L12 6 Z" fill="#8ecae6" stroke="#006d77" strokeWidth="0.9" />
+            <g transform="translate(1, -9)">
+              <g className="anim-shovel-body">
+                <path d="M0 0 L0 -13" className="stick-limb" />
+                <circle cx="0" cy="-17" r="3.8" fill="#006d77" stroke="#001524" strokeWidth="1.2" />
+                <SeasonalHeadgear season="winter" x={0} y={-17} r={3.8} neck />
+                <g transform="translate(0, -9)">
+                  <g className="anim-shovel-arm">
+                    <path d="M0 0 L8 5" className="stick-limb" />
+                    <line x1="6" y1="1" x2="14" y2="11" className="stick-prop" />
+                    <path d="M13 10 L17 13 L12 15 Z" fill="#8ecae6" stroke="#006d77" strokeWidth="0.9" />
+                  </g>
+                </g>
               </g>
             </g>
             <circle cx="15" cy="-14" r="2" fill="#ffffff" className="anim-snow-puff-a" />
@@ -478,18 +507,20 @@ const VARIANTS = {
         return (
           <>
             <path d="M-5 0 L0 -9 M5 0 L0 -9" className="stick-limb" />
-            <g transform="translate(0, -9)" className="anim-sway-torso">
-              <path d="M0 0 L0 -14" className="stick-limb" />
-              <circle cx="0" cy="-18" r="3.8" fill="#52b788" stroke="#001524" strokeWidth="1.2" />
-              <SeasonalHeadgear season="spring" x={0} y={-18} r={3.8} />
-              <path d="M0 -10 L7 -14" className="stick-limb" />
-              <line x1="7" y1="-14" x2="7" y2="-28" className="stick-prop" />
-              <g transform="translate(7, -28)">
-                <g className="anim-spin-fast">
-                  <path d="M0 0 L-5 -3 L0 -6 Z" fill="#f9a8c9" />
-                  <path d="M0 0 L3 -5 L6 0 Z" fill="#95d5b2" />
-                  <path d="M0 0 L5 3 L0 6 Z" fill="#ffd6e2" />
-                  <path d="M0 0 L-3 5 L-6 0 Z" fill="#ffb703" />
+            <g transform="translate(0, -9)">
+              <g className="anim-sway-torso">
+                <path d="M0 0 L0 -14" className="stick-limb" />
+                <circle cx="0" cy="-18" r="3.8" fill="#52b788" stroke="#001524" strokeWidth="1.2" />
+                <SeasonalHeadgear season="spring" x={0} y={-18} r={3.8} />
+                <path d="M0 -10 L7 -14" className="stick-limb" />
+                <line x1="7" y1="-14" x2="7" y2="-28" className="stick-prop" />
+                <g transform="translate(7, -28)">
+                  <g className="anim-spin-fast">
+                    <path d="M0 0 L-5 -3 L0 -6 Z" fill="#f9a8c9" />
+                    <path d="M0 0 L3 -5 L6 0 Z" fill="#95d5b2" />
+                    <path d="M0 0 L5 3 L0 6 Z" fill="#ffd6e2" />
+                    <path d="M0 0 L-3 5 L-6 0 Z" fill="#ffb703" />
+                  </g>
                 </g>
               </g>
             </g>
@@ -541,9 +572,11 @@ const VARIANTS = {
               <SeasonalHeadgear season="spring" x={0} y={-25} r={3.8} />
               <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -17 L-7 -24 M0 -17 L9 -26" className="stick-limb" />
             </g>
-            <g transform="translate(12, -31)" className="anim-butterfly-flap">
-              <ellipse cx="-2" cy="0" rx="2.4" ry="1.6" fill="#f9a8c9" />
-              <ellipse cx="2" cy="0" rx="2.4" ry="1.6" fill="#ffb703" />
+            <g transform="translate(12, -31)">
+              <g className="anim-butterfly-flap">
+                <ellipse cx="-2" cy="0" rx="2.4" ry="1.6" fill="#f9a8c9" />
+                <ellipse cx="2" cy="0" rx="2.4" ry="1.6" fill="#ffb703" />
+              </g>
             </g>
           </>
         )
@@ -579,13 +612,15 @@ const VARIANTS = {
             <SeasonalHeadgear season="autumn" x={0} y={-25} r={3.8} />
             <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -17 L-7 -24 M0 -17 L8 -25" className="stick-limb" />
           </g>
-          <ellipse cx="12" cy="-30" rx="3.4" ry="1.8" transform="rotate(-24 12 -30)" fill="#e76f51" stroke="#78290f" strokeWidth="0.7" className="anim-twinkle" />
+          <g transform="translate(12, -30) rotate(-24)">
+            <ellipse cx="0" cy="0" rx="3.4" ry="1.8" fill="#e76f51" stroke="#78290f" strokeWidth="0.7" className="anim-twinkle" />
+          </g>
         </>
       )
     }
   },
 
-  // 13. Repo Card Performer: Ice Skater Spin (Winter) / Puddle Jumper (Spring) / Skate Cruiser (Summer) / Leaf-Pile Hopper (Autumn)
+  // 13. Repo Card Performer: Ice Skater Spin (Winter) / Puddle Jumper (Spring) / Pogo Hopper (Summer) / Leaf-Pile Hopper (Autumn)
   pogo: {
     viewBox: '-16 -42 32 46',
     render: season => {
@@ -635,7 +670,7 @@ const VARIANTS = {
     }
   },
 
-  // 14. Season-reactive Napper / Sunbather
+  // 14. Season-reactive Napper / Hearth Snoozer
   napper: {
     viewBox: '-24 -26 48 30',
     render: season => (
@@ -649,14 +684,14 @@ const VARIANTS = {
           <path d="M16 0 Q18 -6 20 0 Z" fill="#ff7d00" className="anim-fire-flicker" />
         )}
         {season === 'spring' && (
-          <g transform="translate(17, 0)" className="anim-bloom-grow">
-            <line x1="0" y1="0" x2="0" y2="-6" stroke="#40916c" strokeWidth="1" />
-            <circle cx="0" cy="-7" r="2" fill="#f9a8c9" />
+          <g transform="translate(17, 0)">
+            <g className="anim-bloom-grow">
+              <line x1="0" y1="0" x2="0" y2="-6" stroke="#40916c" strokeWidth="1" />
+              <circle cx="0" cy="-7" r="2" fill="#f9a8c9" />
+            </g>
           </g>
         )}
-        {season === 'autumn' && (
-          <ellipse cx="1" cy="-8" rx="2.4" ry="1.2" fill="#e76f51" />
-        )}
+        {season === 'autumn' && <ellipse cx="1" cy="-8" rx="2.4" ry="1.2" fill="#e76f51" />}
         <text x="-4" y="-13" className="stick-zzz anim-zzz-a">z</text>
         <text x="2" y="-20" className="stick-zzz anim-zzz-b">Z</text>
       </>
@@ -687,7 +722,7 @@ const VARIANTS = {
     )
   },
 
-  // 16. Lounger performing seasonal relaxation (Campfire Cocoa / Blossom / Iced Shades / Spiced Latte)
+  // 16. Lounger performing seasonal relaxation
   lounger: {
     viewBox: '-22 -24 46 28',
     render: season => (
@@ -701,9 +736,11 @@ const VARIANTS = {
             <path d="M15 -7 L17 -11 L19 -11.5" stroke="#ff7d00" strokeWidth="1" fill="none" strokeLinecap="round" />
           </>
         ) : season === 'spring' ? (
-          <g transform="translate(15, 0)" className="anim-bloom-grow">
-            <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
-            <circle cx="0" cy="-9" r="2.4" fill="#f9a8c9" />
+          <g transform="translate(15, 0)">
+            <g className="anim-bloom-grow">
+              <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
+              <circle cx="0" cy="-9" r="2.4" fill="#f9a8c9" />
+            </g>
           </g>
         ) : (
           <>
@@ -748,9 +785,11 @@ const VARIANTS = {
         <SeasonalHeadgear season={season} x={0} y={-24} r={3.5} />
         <path d="M0 -20 L0 -8 L-4 0 M0 -8 L4 0 M0 -16 L-6 -10 M0 -16 L6 -7" className="stick-limb" />
         {season === 'autumn' && (
-          <g transform="translate(6, -7)" className="anim-lantern-swing">
-            <line x1="0" y1="0" x2="0" y2="5" className="stick-line" />
-            <rect x="-2" y="5" width="4" height="4.5" rx="1" fill="#ffb703" stroke="#78290f" strokeWidth="0.8" />
+          <g transform="translate(6, -7)">
+            <g className="anim-lantern-swing">
+              <line x1="0" y1="0" x2="0" y2="5" className="stick-line" />
+              <rect x="-2" y="5" width="4" height="4.5" rx="1" fill="#ffb703" stroke="#78290f" strokeWidth="0.8" />
+            </g>
           </g>
         )}
       </g>
@@ -793,9 +832,11 @@ const VARIANTS = {
           </g>
         )}
         {season === 'spring' && (
-          <g transform="translate(-11, 0)" className="anim-bloom-grow">
-            <line x1="0" y1="0" x2="0" y2="-7" stroke="#40916c" strokeWidth="1.1" />
-            <circle cx="0" cy="-8" r="2" fill="#f9a8c9" />
+          <g transform="translate(-11, 0)">
+            <g className="anim-bloom-grow">
+              <line x1="0" y1="0" x2="0" y2="-7" stroke="#40916c" strokeWidth="1.1" />
+              <circle cx="0" cy="-8" r="2" fill="#f9a8c9" />
+            </g>
           </g>
         )}
         {season === 'summer' && (

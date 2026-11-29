@@ -1318,11 +1318,33 @@ button {
 }
 
 .anim-snow-puff-a {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: snow-puff 1.8s ease-out infinite;
 }
 
 .anim-snow-puff-b {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: snow-puff 1.8s ease-out 0.25s infinite;
+}
+
+.anim-volley-ball {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: volley-ball 1.4s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.anim-twinkle-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out 1.2s infinite;
 }
 
 .anim-ice-spin {
@@ -1397,10 +1419,6 @@ button {
 .anim-volley-jump {
   transform-origin: 0px 0px;
   animation: jump-soft 1.4s cubic-bezier(0.32, 0.9, 0.42, 1) infinite;
-}
-
-.anim-volley-ball {
-  animation: volley-ball 1.4s ease-in-out infinite;
 }
 
 .anim-tarzan-swing {
@@ -4664,6 +4682,56 @@ button {
 [data-season='summer'] .scroll-progress {
   background: linear-gradient(90deg, #0096c7, #ffb703, #ff7d00);
 }
+
+/* Section Stickmen Seasonal Perch Variation (Equally Distributed Perches Per Season) */
+.section-stickman {
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-season='winter'] .stickman-about-ledge { left: 68%; }
+[data-season='spring'] .stickman-about-ledge { left: 22%; }
+[data-season='summer'] .stickman-about-ledge { left: 48%; }
+[data-season='autumn'] .stickman-about-ledge { left: 10%; }
+
+[data-season='winter'] .stickman-research-ledge { left: 12%; }
+[data-season='spring'] .stickman-research-ledge { left: 32%; }
+[data-season='summer'] .stickman-research-ledge { left: 20%; }
+[data-season='autumn'] .stickman-research-ledge { left: 38%; }
+
+[data-season='winter'] .stickman-stage-ledge { right: 64px; }
+[data-season='spring'] .stickman-stage-ledge { right: 24%; }
+[data-season='summer'] .stickman-stage-ledge { right: 42%; }
+[data-season='autumn'] .stickman-stage-ledge { right: 36px; }
+
+[data-season='winter'] .stickman-skills-ledge { right: 62%; }
+[data-season='spring'] .stickman-skills-ledge { right: 32px; }
+[data-season='summer'] .stickman-skills-ledge { right: 36%; }
+[data-season='autumn'] .stickman-skills-ledge { right: 18%; }
+
+[data-season='winter'] .stickman-github-pogo { left: 66%; }
+[data-season='spring'] .stickman-github-pogo { left: 30%; }
+[data-season='summer'] .stickman-github-pogo { left: 52%; }
+[data-season='autumn'] .stickman-github-pogo { left: 40%; }
+
+[data-season='winter'] .stickman-contact-lounger { left: 22%; }
+[data-season='spring'] .stickman-contact-lounger { left: 8%; }
+[data-season='summer'] .stickman-contact-lounger { left: 34%; }
+[data-season='autumn'] .stickman-contact-lounger { left: 14%; }
+
+[data-season='winter'] .stickman-contact-ledge { right: 22%; }
+[data-season='spring'] .stickman-contact-ledge { right: 10%; }
+[data-season='summer'] .stickman-contact-ledge { right: 34%; }
+[data-season='autumn'] .stickman-contact-ledge { right: 16%; }
+
+[data-season='winter'] .stickman-footer-meditator { left: 34%; }
+[data-season='spring'] .stickman-footer-meditator { left: 18%; }
+[data-season='summer'] .stickman-footer-meditator { left: 44%; }
+[data-season='autumn'] .stickman-footer-meditator { left: 26%; }
+
+[data-season='winter'] .stickman-footer-waver { right: 14%; }
+[data-season='spring'] .stickman-footer-waver { right: 6%; }
+[data-season='summer'] .stickman-footer-waver { right: 22%; }
+[data-season='autumn'] .stickman-footer-waver { right: 28px; }
 
 [data-season='autumn'] .scroll-progress {
   background: linear-gradient(90deg, #d95d39, #f4a261, #e9c46a);
