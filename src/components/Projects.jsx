@@ -3,15 +3,25 @@ import { ArrowUpRight, ExternalLink, Github, Globe, Sparkles } from 'lucide-reac
 import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { projects, getGithubUrl } from '../data/site'
+import { useTheme } from './ThemeProvider'
 import Reveal from './Reveal'
 import SectionStickman from './SectionStickman'
 
+const MORE_CARD_STICKMAN = {
+  winter: { index: 0, variant: 'pogo' },
+  spring: { index: 2, variant: 'starCheer' },
+  summer: { index: 1, variant: 'surfer' },
+  autumn: { index: 4, variant: 'observer' }
+}
+
 export default function Projects() {
+  const { season } = useTheme()
   const featured = projects.filter(p => p.featured)
   const secondary = projects.filter(p => !p.featured)
   const [activeSlug, setActiveSlug] = useState(featured[0].slug)
 
   const activeProject = featured.find(p => p.slug === activeSlug) || featured[0]
+  const moreSlot = MORE_CARD_STICKMAN[season] || MORE_CARD_STICKMAN.autumn
 
   return (
     <section className="section" id="work">
@@ -180,6 +190,14 @@ export default function Projects() {
                 </Link>
 
                 <div className="more-project-body">
+                  {idx === moreSlot.index % secondary.length && (
+                    <SectionStickman
+                      variant={moreSlot.variant}
+                      className="stickman-more-card"
+                      width={38}
+                      height={42}
+                    />
+                  )}
                   <span className="more-project-cat">{p.category}</span>
                   <h3>
                     <Link to={`/projects/${p.slug}`}>{p.title}</Link>

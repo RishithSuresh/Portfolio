@@ -1,9 +1,18 @@
 import { useRef, useState } from 'react'
 import { Camera, Sparkles } from 'lucide-react'
 import { profile } from '../data/site'
+import { useTheme } from './ThemeProvider'
 import SectionStickman from './SectionStickman'
 
+const PORTRAIT_VARIANTS = {
+  winter: 'pogo',
+  spring: 'starCheer',
+  summer: 'surfer',
+  autumn: 'lounger'
+}
+
 export default function PortraitShowcase() {
+  const { season } = useTheme()
   const [localSrc, setLocalSrc] = useState('')
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 })
   const inputRef = useRef(null)
@@ -68,7 +77,12 @@ export default function PortraitShowcase() {
           '--gy': `${tilt.gy}%`
         }}
       >
-        <SectionStickman variant="starCheer" className="stickman-portrait-crown" width={36} height={42} />
+        <SectionStickman
+          variant={PORTRAIT_VARIANTS[season] || 'starCheer'}
+          className="stickman-portrait-crown"
+          width={38}
+          height={42}
+        />
 
         {photoSrc ? (
           <img

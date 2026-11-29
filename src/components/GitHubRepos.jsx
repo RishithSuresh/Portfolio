@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Github, Star, GitFork } from 'lucide-react'
 import { profile, getGithubUsername, getGithubUrl } from '../data/site'
+import { useTheme } from './ThemeProvider'
 import Reveal from './Reveal'
 import SectionStickman from './SectionStickman'
 
+const REPO_SLOT = {
+  winter: 0,
+  spring: 1,
+  summer: 2,
+  autumn: 3
+}
+
 export default function GitHubRepos() {
+  const { season } = useTheme()
   const [repos, setRepos] = useState([])
   const [status, setStatus] = useState('loading')
   const username = getGithubUsername(profile.github)
@@ -81,7 +90,7 @@ export default function GitHubRepos() {
               target="_blank"
               rel="noreferrer"
             >
-              {idx === 1 && (
+              {idx === (REPO_SLOT[season] ?? 1) % repos.length && (
                 <SectionStickman variant="napper" className="stickman-repo-napper" width={48} height={30} />
               )}
               <div>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import { primaryResearch, researchPapers } from '../data/site'
+import { useTheme } from './ThemeProvider'
 import Reveal from './Reveal'
 import SectionStickman from './SectionStickman'
 
@@ -138,6 +139,10 @@ function HarmonicWaveCanvas() {
 }
 
 export default function Research() {
+  const { season } = useTheme()
+  const showOnPanel = season === 'winter' || season === 'spring'
+  const paperSlotIdx = season === 'summer' ? 0 : 2
+
   return (
     <section className="section" id="research">
       <Reveal className="section-heading">
@@ -156,7 +161,9 @@ export default function Research() {
       </Reveal>
 
       <Reveal className="research-panel">
-        <SectionStickman variant="telescope" className="stickman-research-ledge" width={46} height={42} />
+        {showOnPanel && (
+          <SectionStickman variant="telescope" className="stickman-research-ledge" width={46} height={42} />
+        )}
         <div className="research-copy">
           <span className="eyebrow">{primaryResearch.eyebrow}</span>
           <h3>{primaryResearch.title}</h3>
@@ -207,6 +214,14 @@ export default function Research() {
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               className="paper-card-wrap"
             >
+              {!showOnPanel && idx === paperSlotIdx && (
+                <SectionStickman
+                  variant="telescope"
+                  className="stickman-paper-ledge"
+                  width={44}
+                  height={40}
+                />
+              )}
               {isExternalFile ? (
                 <a className="paper-card" href={paper.url} target="_blank" rel="noreferrer">
                   {cardContent}

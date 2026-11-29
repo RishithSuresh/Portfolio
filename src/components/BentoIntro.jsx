@@ -1,5 +1,6 @@
 import { ArrowUpRight, BrainCircuit, Code2, Cpu, Glasses } from 'lucide-react'
 import { profile } from '../data/site'
+import { useTheme } from './ThemeProvider'
 import Reveal from './Reveal'
 import SectionStickman from './SectionStickman'
 import PortraitShowcase from './PortraitShowcase'
@@ -34,7 +35,17 @@ const facts = [
   'CySecK Student Head'
 ]
 
+const PILLAR_SLOTS = {
+  winter: { 0: 'meditator', 2: 'yoyo' },
+  spring: { 1: 'curious', 3: 'yoyo' },
+  summer: { 0: 'yoyo', 3: 'curious' },
+  autumn: { 1: 'curious', 2: 'meditator' }
+}
+
 export default function BentoIntro() {
+  const { season } = useTheme()
+  const activePillarStickmen = PILLAR_SLOTS[season] || PILLAR_SLOTS.autumn
+
   return (
     <section className="section" id="about">
       <Reveal className="section-heading">
@@ -98,11 +109,13 @@ export default function BentoIntro() {
             whileHover={{ y: -5, transition: { duration: 0.2 } }}
             className="pillar-card"
           >
-            {i === 1 && (
-              <SectionStickman variant="curious" className="stickman-pillar-corner" width={42} height={42} />
-            )}
-            {i === 3 && (
-              <SectionStickman variant="yoyo" className="stickman-pillar-yoyo" width={38} height={52} />
+            {activePillarStickmen[i] && (
+              <SectionStickman
+                variant={activePillarStickmen[i]}
+                className={i % 2 === 0 ? 'stickman-pillar-corner' : 'stickman-pillar-yoyo'}
+                width={40}
+                height={48}
+              />
             )}
             <p.icon size={22} />
             <h3>{p.title}</h3>

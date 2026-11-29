@@ -34,7 +34,6 @@ function shuffleWithRng(arr, rng) {
   return copy
 }
 
-// Verified safe contour points across "Rishith" (indices 0..4) and "Suresh" (indices 5..9)
 const BASE_FALLBACK_SPOTS = [
   { x: 192, y: 145 },
   { x: 282, y: 66 },
@@ -47,6 +46,22 @@ const BASE_FALLBACK_SPOTS = [
   { x: 1095, y: 146 },
   { x: 1204, y: 68 }
 ]
+
+const SEASON_FALLBACK_Y = {
+  winter: [148, 72, 152, 68, 114, 112, 128, 86, 150, 72],
+  spring: [132, 92, 160, 128, 74, 108, 78, 134, 120, 108],
+  summer: [164, 70, 136, 82, 116, 132, 94, 146, 138, 76],
+  autumn: [142, 118, 156, 68, 88, 122, 142, 74, 154, 96]
+}
+
+function buildFallbackSpots(season) {
+  const rng = mulberry32(SEASON_SEEDS[season] || SEASON_SEEDS.autumn)
+  const ys = SEASON_FALLBACK_Y[season] || SEASON_FALLBACK_Y.autumn
+  return BASE_FALLBACK_SPOTS.map((pt, idx) => ({
+    x: pt.x + Math.round((rng() - 0.5) * (idx === 0 || idx === 9 ? 28 : 48)),
+    y: ys[idx] ?? pt.y
+  }))
+}
 
 function Star4({ cx, cy, size = 8.5, className = 'ornament-star' }) {
   const s = size
@@ -918,14 +933,6 @@ const SEASON_ACTIVITIES = {
   autumn: AUTUMN_ACTIVITIES
 }
 
-function buildFallbackSpots(season) {
-  const rng = mulberry32(SEASON_SEEDS[season] || SEASON_SEEDS.autumn)
-  return BASE_FALLBACK_SPOTS.map((pt, idx) => ({
-    x: pt.x + Math.round((rng() - 0.5) * (idx === 0 || idx === 9 ? 14 : 26)),
-    y: pt.y
-  }))
-}
-
 export default function StickmenName() {
   const { season } = useTheme()
   const [spots, setSpots] = useState(() => buildFallbackSpots(season))
@@ -933,7 +940,6 @@ export default function StickmenName() {
   useEffect(() => {
     let cancelled = false
     const rng = mulberry32(SEASON_SEEDS[season] || SEASON_SEEDS.autumn)
-    // Consume 10 draws upfront if falling back vs canvas so RNG stream stays consistent
     const bucketOffsets = Array.from({ length: 10 }, () => rng())
 
     const measureInk = () => {
@@ -970,7 +976,6 @@ export default function StickmenName() {
           return null
         }
 
-        // Measure actual horizontal span of ink and find space gap between "Rishith" and "Suresh"
         let inkLeft = canvas.width
         let inkRight = 0
         const colHasInk = new Array(canvas.width).fill(false)
@@ -987,7 +992,6 @@ export default function StickmenName() {
           return
         }
 
-        // Locate word gap near center (42%..62% of text width)
         const midGuessLeft = Math.round(inkLeft + (inkRight - inkLeft) * 0.42)
         const midGuessRight = Math.round(inkLeft + (inkRight - inkLeft) * 0.62)
         let gapStart = -1
@@ -1010,7 +1014,6 @@ export default function StickmenName() {
         const w2Start = bestGapLen >= 18 ? bestGapStart + bestGapLen + 10 : Math.round(inkLeft + (inkRight - inkLeft) * 0.56)
         const w2End = inkRight - 14
 
-        // Divide first name into 5 equal intervals and last name into 5 equal intervals
         const intervals = []
         const step1 = (w1End - w1Start) / 5
         for (let i = 0; i < 5; i++) {
@@ -1021,34 +1024,34 @@ export default function StickmenName() {
           intervals.push([w2Start + i * step2, w2Start + (i + 1) * step2])
         }
 
-        const MIN_SEPARATION = 64
+        const MIN_SEPARATION = 60
         const placed = []
 
         intervals.forEach(([bStart, bEnd], idx) => {
           const bandW = Math.max(20, bEnd - bStart)
-          const pad = bandW * 0.15
+          const pad = bandW * 0.08
           const minX = bStart + pad
           const maxX = Math.max(minX + 4, bEnd - pad)
           const targetX = minX + bucketOffsets[idx] * (maxX - minX)
 
-          // Search nearby columns inside this equal division for the best ink perch
+          // Scan valid ink columns inside this equal division and pick the one closest
+          // to this season's random targetX (without flatness pulling back to the same peak)
           const prevX = idx > 0 ? placed[idx - 1].x : -999
           const candidates = []
           for (let x = Math.round(minX); x <= Math.round(maxX); x += 2) {
             if (x - prevX < MIN_SEPARATION) continue
             const y = findTopY(x, 34, BASELINE_Y - 12)
             if (y !== null) {
-              // Favor stable spots with neighbor support & close to season's random targetX
-              const yL = findTopY(x - 4, 34, BASELINE_Y - 12) ?? y + 30
-              const yR = findTopY(x + 4, 34, BASELINE_Y - 12) ?? y + 30
-              const flatness = Math.abs(yL - y) + Math.abs(yR - y)
-              const distPenalty = Math.abs(x - targetX) * 0.35
-              candidates.push({ x, y, score: flatness + distPenalty })
+              const hasFootSupport =
+                findTopY(x - 2, 34, BASELINE_Y - 8) !== null &&
+                findTopY(x + 2, 34, BASELINE_Y - 8) !== null
+              if (!hasFootSupport) continue
+              candidates.push({ x, y, dist: Math.abs(x - targetX) })
             }
           }
 
           if (candidates.length > 0) {
-            candidates.sort((a, b) => a.score - b.score)
+            candidates.sort((a, b) => a.dist - b.dist)
             placed.push({ x: candidates[0].x, y: candidates[0].y })
           } else {
             const fb = BASE_FALLBACK_SPOTS[idx]
@@ -1063,6 +1066,10 @@ export default function StickmenName() {
     }
 
     const loadFont = async () => {
+      if (document.fonts?.check?.(`${FONT_SIZE}px 'Maellen'`)) {
+        if (!cancelled) measureInk()
+        return
+      }
       try {
         if (document.fonts?.load) {
           await document.fonts.load(`${FONT_SIZE}px 'Maellen'`)
