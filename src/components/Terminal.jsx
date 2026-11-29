@@ -11,7 +11,7 @@ export default function TerminalSection({ embedded = false }) {
   const [history, setHistory] = useState([
     { cmd: 'hello', output: 'Welcome to rishith.shell — type help or click a command below.' }
   ])
-  const { theme, toggleTheme } = useTheme()
+  const { theme, toggleTheme, season, seasonMode, seasonInfo, setSeasonMode, cycleSeason } = useTheme()
 
   const executeCommand = raw => {
     const cmd = raw.trim().toLowerCase()
@@ -32,13 +32,35 @@ export default function TerminalSection({ embedded = false }) {
       return
     }
 
+    if (cmd === 'season' || cmd.startsWith('season ')) {
+      const arg = cmd.split(/\s+/)[1]
+      if (!arg) {
+        cycleSeason()
+        setHistory(h => [
+          ...h.slice(-4),
+          {
+            cmd,
+            output: `Cycled season (detected: ${seasonInfo.season} via ${seasonInfo.timeZone}, ${seasonInfo.localDateLabel}). Tip: run "season winter|spring|summer|autumn|auto".`
+          }
+        ])
+        return
+      }
+      if (['auto', 'winter', 'spring', 'summer', 'autumn'].includes(arg)) {
+        setSeasonMode(arg)
+        const target = arg === 'auto' ? `${seasonInfo.season} (auto)` : arg
+        setHistory(h => [...h.slice(-4), { cmd, output: `Season set to ${target}.` }])
+        return
+      }
+    }
+
     if (cmd === 'neofetch') {
       const info = [
         `user      : ${profile.name}`,
         `role      : ${profile.role}`,
         `location  : ${profile.location}`,
         `focus     : Multimodal AI · Vision · Automation`,
-        `theme     : ${theme}`
+        `theme     : ${theme}`,
+        `season    : ${season} (${seasonMode})`
       ].join('\n')
       setHistory(h => [...h.slice(-4), { cmd, output: info }])
       return
@@ -125,7 +147,7 @@ export default function TerminalSection({ embedded = false }) {
 
       <div className="terminal-hints">
         TRY:
-        {['neofetch', 'projects', 'research', 'theme', 'help', 'clear'].map(cmd => (
+        {['neofetch', 'projects', 'research', 'season', 'theme', 'help', 'clear'].map(cmd => (
           <button type="button" key={cmd} onClick={() => executeCommand(cmd)}>
             {cmd}
           </button>

@@ -228,6 +228,143 @@ button {
   transform: rotate(15deg);
 }
 
+/* Season Picker Pill + Dropdown */
+.season-picker {
+  position: relative;
+}
+
+.season-pill-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--teal-deep);
+  font: 600 12.5px var(--display);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.season-pill-btn:hover {
+  border-color: var(--tangerine);
+  background: var(--surface-solid);
+  color: var(--deep);
+}
+
+.season-auto-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tangerine);
+  box-shadow: 0 0 0 2px rgba(255, 125, 0, 0.22);
+}
+
+.season-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 246px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 52px rgba(0, 21, 36, 0.18);
+  z-index: 80;
+  display: grid;
+  gap: 3px;
+}
+
+.season-menu-head {
+  padding: 6px 10px 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.season-menu-head span {
+  font: 600 10px var(--mono);
+  letter-spacing: 1.4px;
+  color: var(--rust);
+}
+
+.season-menu-head small {
+  font: 11px var(--mono);
+  color: var(--teal-mid);
+}
+
+.season-menu-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+
+.season-menu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--deep);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.season-menu-item:hover {
+  background: rgba(131, 197, 190, 0.18);
+}
+
+.season-menu-item.is-selected {
+  background: var(--peach);
+  color: var(--deep);
+}
+
+.season-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.season-item-left svg {
+  color: var(--teal-deep);
+  flex-shrink: 0;
+}
+
+.season-menu-item.is-selected .season-item-left svg {
+  color: var(--tangerine);
+}
+
+.season-item-left span {
+  display: grid;
+  line-height: 1.25;
+}
+
+.season-item-left strong {
+  font: 600 13px var(--display);
+}
+
+.season-item-left small {
+  font: 10.5px var(--mono);
+  color: var(--teal-mid);
+}
+
+/* Full-Viewport Ambient Weather Canvas */
+.season-effects-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3;
+  pointer-events: none;
+}
+
 .nav-cta {
   padding: 9px 18px;
   border-radius: 999px;
@@ -4165,6 +4302,152 @@ button {
   color: var(--ice);
 }
 
+[data-theme='dark'] .season-pill-btn {
+  background: rgba(8, 35, 54, 0.86);
+  color: var(--seafoam);
+}
+
+[data-theme='dark'] .season-pill-btn:hover {
+  background: #0b2d44;
+  color: var(--cream);
+}
+
+[data-theme='dark'] .season-menu {
+  background: rgba(7, 30, 46, 0.96);
+  border-color: rgba(131, 197, 190, 0.28);
+  box-shadow: 0 26px 60px rgba(0, 4, 10, 0.56);
+}
+
+[data-theme='dark'] .season-menu-head span {
+  color: #f0a384;
+}
+
+[data-theme='dark'] .season-menu-head small,
+[data-theme='dark'] .season-item-left small {
+  color: #9dd4ce;
+}
+
+[data-theme='dark'] .season-menu-item {
+  color: var(--ice);
+}
+
+[data-theme='dark'] .season-menu-item:hover {
+  background: rgba(131, 197, 190, 0.14);
+}
+
+[data-theme='dark'] .season-menu-item.is-selected {
+  background: rgba(255, 125, 0, 0.18);
+  color: var(--cream);
+}
+
+[data-theme='dark'] .season-item-left svg {
+  color: var(--seafoam);
+}
+
+[data-theme='dark'] .season-hat-stroke {
+  stroke: var(--cream);
+}
+
+/* =========================================
+   FOUR-SEASON ATMOSPHERIC PALETTES
+   ========================================= */
+
+[data-season='winter'] body {
+  background-color: #ecf5fa;
+  background-image:
+    radial-gradient(rgba(33, 158, 188, 0.09) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(142, 202, 230, 0.52), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(224, 244, 252, 0.78), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(131, 197, 190, 0.28), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(212, 238, 250, 0.72), transparent 66%);
+}
+
+[data-season='spring'] body {
+  background-color: #f2faf6;
+  background-image:
+    radial-gradient(rgba(82, 183, 136, 0.085) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(149, 213, 178, 0.44), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(255, 214, 226, 0.62), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(249, 168, 201, 0.24), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(216, 243, 220, 0.68), transparent 66%);
+}
+
+[data-season='summer'] body {
+  background-color: #f4fafc;
+  background-image:
+    radial-gradient(rgba(0, 150, 199, 0.085) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(144, 224, 239, 0.5), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(255, 236, 209, 0.72), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(255, 183, 3, 0.2), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(255, 221, 210, 0.48), transparent 66%);
+}
+
+[data-season='autumn'] body {
+  background-color: #faf4ed;
+  background-image:
+    radial-gradient(rgba(217, 93, 57, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(244, 162, 97, 0.32), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(255, 221, 210, 0.64), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(226, 149, 120, 0.28), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(255, 236, 209, 0.74), transparent 66%);
+}
+
+[data-theme='dark'][data-season='winter'] body {
+  background-color: #02111d;
+  background-image:
+    radial-gradient(rgba(142, 202, 230, 0.09) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(33, 158, 188, 0.26), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(142, 202, 230, 0.14), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(0, 109, 119, 0.22), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(33, 158, 188, 0.12), transparent 66%);
+}
+
+[data-theme='dark'][data-season='spring'] body {
+  background-color: #031514;
+  background-image:
+    radial-gradient(rgba(149, 213, 178, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(64, 145, 108, 0.24), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(244, 114, 164, 0.14), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(82, 183, 136, 0.18), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(249, 168, 201, 0.1), transparent 66%);
+}
+
+[data-theme='dark'][data-season='summer'] body {
+  background-color: #031320;
+  background-image:
+    radial-gradient(rgba(255, 183, 3, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(0, 150, 199, 0.26), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(255, 183, 3, 0.12), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(255, 125, 0, 0.12), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(0, 180, 216, 0.12), transparent 66%);
+}
+
+[data-theme='dark'][data-season='autumn'] body {
+  background-color: #07121b;
+  background-image:
+    radial-gradient(rgba(244, 162, 97, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 88% 10%, rgba(0, 109, 119, 0.24), transparent 64%),
+    radial-gradient(ellipse 58% 48% at 10% 42%, rgba(231, 111, 81, 0.16), transparent 64%),
+    radial-gradient(ellipse 54% 46% at 84% 72%, rgba(255, 125, 0, 0.12), transparent 62%),
+    radial-gradient(ellipse 56% 44% at 24% 88%, rgba(155, 34, 38, 0.18), transparent 66%);
+}
+
+[data-season='winter'] .scroll-progress {
+  background: linear-gradient(90deg, #219ebc, #8ecae6, #edf6f9);
+}
+
+[data-season='spring'] .scroll-progress {
+  background: linear-gradient(90deg, #52b788, #f472a4, #ffd6e2);
+}
+
+[data-season='summer'] .scroll-progress {
+  background: linear-gradient(90deg, #0096c7, #ffb703, #ff7d00);
+}
+
+[data-season='autumn'] .scroll-progress {
+  background: linear-gradient(90deg, #d95d39, #f4a261, #e9c46a);
+}
+
 /* =========================================
    RESPONSIVE
 ========================================= */
@@ -4285,8 +4568,10 @@ button {
   .repo-grid { grid-template-columns: 1fr; }
 
   .nav-search-label,
-  .nav-search-btn kbd { display: none; }
-  .nav-search-btn { padding: 8px; }
+  .nav-search-btn kbd,
+  .season-pill-label { display: none; }
+  .nav-search-btn,
+  .season-pill-btn { padding: 8px; }
 
   .portrait-stage { height: 360px; }
   .portrait-arch-card { width: 224px; height: 288px; }

@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import Navbar from './components/Navbar'
 import CommandPalette from './components/CommandPalette'
+import SeasonEffects from './components/SeasonEffects'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 
@@ -45,6 +46,7 @@ export default function App() {
 
   return (
     <>
+      <SeasonEffects />
       <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
       <Navbar onOpenSearch={() => setCmdOpen(true)} />
       <RouteView />

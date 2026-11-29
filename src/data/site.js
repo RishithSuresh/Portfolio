@@ -734,7 +734,7 @@ export const getGithubUrl = (value = '') => {
 
 export const terminalCommands = {
   help:
-    'Available commands: about, projects, research, skills, experience, whoami, github, contact, theme, clear',
+    'Available commands: about, projects, research, skills, experience, whoami, github, contact, season, theme, clear',
 
   whoami:
     `${profile.name} — ${profile.role} · ${profile.location}`,

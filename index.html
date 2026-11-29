@@ -11,6 +11,21 @@
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
           document.documentElement.dataset.theme = theme;
+
+          var savedSeason = localStorage.getItem('portfolio-season');
+          var validSeasons = { winter: 1, spring: 1, summer: 1, autumn: 1 };
+          var resolvedSeason = validSeasons[savedSeason] ? savedSeason : null;
+          if (!resolvedSeason) {
+            var now = new Date();
+            var m = now.getMonth();
+            var north = (m === 11 || m <= 1) ? 'winter' : (m <= 4 ? 'spring' : (m <= 7 ? 'summer' : 'autumn'));
+            var tz = (Intl && Intl.DateTimeFormat && Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
+            var south = tz.indexOf('Australia/') === 0 || tz.indexOf('Antarctica/') === 0 || tz.indexOf('America/Argentina/') === 0 || tz === 'Pacific/Auckland' || tz === 'America/Sao_Paulo' || tz === 'America/Santiago' || tz === 'Africa/Johannesburg';
+            var flip = { winter: 'summer', summer: 'winter', spring: 'autumn', autumn: 'spring' };
+            resolvedSeason = south ? flip[north] : north;
+          }
+          document.documentElement.dataset.season = resolvedSeason;
+
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', theme === 'dark' ? '#03131f' : '#edf6f9');
         } catch (e) {}

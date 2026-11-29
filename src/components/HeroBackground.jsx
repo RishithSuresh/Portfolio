@@ -10,7 +10,7 @@ import { useTheme } from './ThemeProvider'
 export default function HeroBackground() {
   const canvasRef = useRef(null)
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false })
-  const { theme } = useTheme()
+  const { theme, season } = useTheme()
   const isDark = theme === 'dark'
 
   useEffect(() => {
@@ -25,25 +25,22 @@ export default function HeroBackground() {
     let time = 0
     let lastRippleAt = 0
 
-    const shades = isDark
-      ? [
-          '#83c5be',
-          '#ffecd1',
-          '#1b8a96',
-          '#e29578',
-          '#ff7d00',
-          '#ffc300',
-          '#ffddd2'
-        ]
-      : [
-          '#006d77',
-          '#83c5be',
-          '#15616d',
-          '#e29578',
-          '#ff7d00',
-          '#78290f',
-          '#ffddd2'
-        ]
+    const seasonShades = {
+      winter: isDark
+        ? ['#bde4f7', '#edf6f9', '#219ebc', '#8ecae6', '#ffb703', '#83c5be', '#e0f4fc']
+        : ['#219ebc', '#8ecae6', '#006d77', '#78a2b8', '#ff7d00', '#15616d', '#e0f4fc'],
+      spring: isDark
+        ? ['#f9a8c9', '#ffd6e2', '#95d5b2', '#52b788', '#ffb703', '#ffddd2', '#83c5be']
+        : ['#52b788', '#f472a4', '#40916c', '#f9a8c9', '#ff7d00', '#006d77', '#ffd6e2'],
+      summer: isDark
+        ? ['#ffb703', '#ffecd1', '#00b4d8', '#83c5be', '#ff7d00', '#ffd166', '#90e0ef']
+        : ['#0096c7', '#ffb703', '#006d77', '#fb8500', '#ff7d00', '#15616d', '#90e0ef'],
+      autumn: isDark
+        ? ['#f4a261', '#ffecd1', '#e76f51', '#e9c46a', '#ff7d00', '#83c5be', '#ffddd2']
+        : ['#006d77', '#f4a261', '#e76f51', '#d95d39', '#ff7d00', '#78290f', '#ffddd2']
+    }
+
+    const shades = seasonShades[season] || seasonShades.autumn
 
     const fadeStop = isDark ? 'rgba(3, 19, 31, 0)' : 'rgba(237, 246, 249, 0)'
 
@@ -287,37 +284,69 @@ export default function HeroBackground() {
     const render = () => {
       ctx.clearRect(0, 0, width, height)
 
-      // 1. Drifting multi-shade atmospheric blooms
+      // 1. Drifting multi-shade seasonal atmospheric blooms
+      const seasonBloomSets = {
+        winter: [
+          isDark ? 'rgba(33, 158, 188, 0.28)' : 'rgba(142, 202, 230, 0.42)',
+          isDark ? 'rgba(131, 197, 190, 0.16)' : 'rgba(224, 244, 252, 0.56)',
+          isDark ? 'rgba(255, 183, 3, 0.12)' : 'rgba(189, 228, 247, 0.34)',
+          isDark ? 'rgba(0, 109, 119, 0.2)' : 'rgba(33, 158, 188, 0.16)',
+          isDark ? 'rgba(142, 202, 230, 0.14)' : 'rgba(131, 197, 190, 0.2)'
+        ],
+        spring: [
+          isDark ? 'rgba(82, 183, 136, 0.22)' : 'rgba(149, 213, 178, 0.36)',
+          isDark ? 'rgba(244, 114, 164, 0.16)' : 'rgba(255, 214, 226, 0.52)',
+          isDark ? 'rgba(255, 183, 3, 0.11)' : 'rgba(255, 221, 210, 0.3)',
+          isDark ? 'rgba(64, 145, 108, 0.18)' : 'rgba(82, 183, 136, 0.18)',
+          isDark ? 'rgba(249, 168, 201, 0.15)' : 'rgba(249, 168, 201, 0.24)'
+        ],
+        summer: [
+          isDark ? 'rgba(0, 150, 199, 0.26)' : 'rgba(144, 224, 239, 0.4)',
+          isDark ? 'rgba(255, 183, 3, 0.16)' : 'rgba(255, 214, 112, 0.36)',
+          isDark ? 'rgba(255, 125, 0, 0.15)' : 'rgba(255, 125, 0, 0.14)',
+          isDark ? 'rgba(131, 197, 190, 0.18)' : 'rgba(0, 150, 199, 0.16)',
+          isDark ? 'rgba(251, 133, 0, 0.16)' : 'rgba(255, 236, 209, 0.38)'
+        ],
+        autumn: [
+          isDark ? 'rgba(0, 109, 119, 0.26)' : 'rgba(131, 197, 190, 0.32)',
+          isDark ? 'rgba(231, 111, 81, 0.16)' : 'rgba(255, 221, 210, 0.52)',
+          isDark ? 'rgba(255, 125, 0, 0.15)' : 'rgba(244, 162, 97, 0.18)',
+          isDark ? 'rgba(131, 197, 190, 0.14)' : 'rgba(226, 149, 120, 0.18)',
+          isDark ? 'rgba(155, 34, 38, 0.22)' : 'rgba(231, 111, 81, 0.2)'
+        ]
+      }
+      const bCols = seasonBloomSets[season] || seasonBloomSets.autumn
+
       const blooms = [
         {
           x: width * (0.2 + Math.sin(time * 0.26) * 0.09),
           y: height * (0.3 + Math.cos(time * 0.22) * 0.08),
           r: Math.max(width, height) * 0.36,
-          rgba: isDark ? 'rgba(0, 109, 119, 0.28)' : 'rgba(131, 197, 190, 0.34)'
+          rgba: bCols[0]
         },
         {
           x: width * (0.8 + Math.cos(time * 0.24) * 0.09),
           y: height * (0.32 + Math.sin(time * 0.25) * 0.09),
           r: Math.max(width, height) * 0.34,
-          rgba: isDark ? 'rgba(226, 149, 120, 0.14)' : 'rgba(255, 221, 210, 0.52)'
+          rgba: bCols[1]
         },
         {
           x: width * (0.5 + Math.sin(time * 0.19 + 1.2) * 0.13),
           y: height * (0.68 + Math.cos(time * 0.22) * 0.08),
           r: Math.max(width, height) * 0.32,
-          rgba: isDark ? 'rgba(255, 125, 0, 0.14)' : 'rgba(255, 125, 0, 0.12)'
+          rgba: bCols[2]
         },
         {
           x: width * (0.62 + Math.cos(time * 0.18) * 0.1),
           y: height * (0.2 + Math.sin(time * 0.24) * 0.07),
           r: Math.max(width, height) * 0.26,
-          rgba: isDark ? 'rgba(131, 197, 190, 0.16)' : 'rgba(0, 109, 119, 0.15)'
+          rgba: bCols[3]
         },
         {
           x: width * (0.34 + Math.sin(time * 0.21 + 2.4) * 0.08),
           y: height * (0.72 + Math.cos(time * 0.18) * 0.07),
           r: Math.max(width, height) * 0.24,
-          rgba: isDark ? 'rgba(120, 41, 15, 0.22)' : 'rgba(226, 149, 120, 0.2)'
+          rgba: bCols[4]
         }
       ]
       blooms.forEach(b => drawBloom(b.x, b.y, b.r, b.rgba))
@@ -592,7 +621,7 @@ export default function HeroBackground() {
       parentEl?.removeEventListener('pointerdown', onPointerDown)
       parentEl?.removeEventListener('pointerleave', onPointerLeave)
     }
-  }, [isDark])
+  }, [isDark, season])
 
   return <canvas ref={canvasRef} className="hero-bg-canvas" aria-hidden="true" />
 }

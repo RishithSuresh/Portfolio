@@ -13,16 +13,21 @@ import {
   Linkedin,
   ArrowUpRight,
   Sun,
-  Moon
+  Moon,
+  Snowflake,
+  Flower2,
+  Leaf,
+  Sparkles
 } from 'lucide-react'
 import { profile, projects, getGithubUrl } from '../data/site'
+import { SEASON_META } from '../utils/season'
 import { useTheme } from './ThemeProvider'
 
 export default function CommandPalette({ open, onClose }) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const [copied, setCopied] = useState(false)
-  const { theme, toggleTheme } = useTheme()
+  const { theme, toggleTheme, seasonMode, seasonInfo, setSeasonMode } = useTheme()
   const inputRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
@@ -68,6 +73,56 @@ export default function CommandPalette({ open, onClose }) {
         icon: theme === 'dark' ? Sun : Moon,
         run: () => {
           toggleTheme()
+          onClose()
+        }
+      },
+      {
+        id: 'act-season-auto',
+        label: `Season: Auto (System · ${SEASON_META[seasonInfo.season].label})`,
+        tag: seasonMode === 'auto' ? 'ACTIVE · AUTO' : 'SEASON',
+        icon: Sparkles,
+        run: () => {
+          setSeasonMode('auto')
+          onClose()
+        }
+      },
+      {
+        id: 'act-season-winter',
+        label: 'Season: Winter (Snow & Ice)',
+        tag: seasonMode === 'winter' ? 'ACTIVE' : 'SEASON',
+        icon: Snowflake,
+        run: () => {
+          setSeasonMode('winter')
+          onClose()
+        }
+      },
+      {
+        id: 'act-season-spring',
+        label: 'Season: Spring (Cherry Blossoms)',
+        tag: seasonMode === 'spring' ? 'ACTIVE' : 'SEASON',
+        icon: Flower2,
+        run: () => {
+          setSeasonMode('spring')
+          onClose()
+        }
+      },
+      {
+        id: 'act-season-summer',
+        label: 'Season: Summer (Sunburst & Surf)',
+        tag: seasonMode === 'summer' ? 'ACTIVE' : 'SEASON',
+        icon: Sun,
+        run: () => {
+          setSeasonMode('summer')
+          onClose()
+        }
+      },
+      {
+        id: 'act-season-autumn',
+        label: 'Season: Autumn (Golden Leaves)',
+        tag: seasonMode === 'autumn' ? 'ACTIVE' : 'SEASON',
+        icon: Leaf,
+        run: () => {
+          setSeasonMode('autumn')
           onClose()
         }
       },
@@ -129,7 +184,7 @@ export default function CommandPalette({ open, onClose }) {
         item.label.toLowerCase().includes(q) ||
         item.tag.toLowerCase().includes(q)
     )
-  }, [query, copied, location.pathname, theme, toggleTheme])
+  }, [query, copied, location.pathname, theme, toggleTheme, seasonMode, seasonInfo.season, setSeasonMode])
 
   useEffect(() => {
     if (open) {

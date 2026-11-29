@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useTheme } from './ThemeProvider'
+import { SeasonalHeadgear } from './SeasonalGear'
 
 const DISPLAY_NAME = 'Rishith Suresh'
 const BASELINE_Y = 230
@@ -7,17 +9,24 @@ const CENTER_X = 680
 
 // Default anchors verified from Maellen-e9j06.otf contours at 224px (BASELINE_Y = 230)
 const DEFAULT_SPOTS = [
-  { x: 192, y: 145 },  // 0: R left sweeping curl (elbow-hinged greeting wave)
-  { x: 282, y: 66 },   // 1: R wide upper crown (crouch-pop-absorb skateboard ollie)
-  { x: 466, y: 162 },  // 2: s1 smooth dome (parabolic 3-ball cascade juggler)
-  { x: 524, y: 66 },   // 3: h1 narrow tall crown (one-leg scissor handstand)
-  { x: 636, y: 63 },   // 4: t_h twin-loop broad crown (turn-around sprinter)
-  { x: 681, y: 114 },  // 5: t_h projecting crossbar tip (hand-over-hand rope climber)
-  { x: 820, y: 111 },  // 6: S smooth left plateau (music-grooving laptop coder)
-  { x: 930, y: 67 },   // 7: S towering right hood (fisherman with bite yank)
-  { x: 1026, y: 141 }, // 8: r sharp crest (wind-up paper airplane thrower)
-  { x: 1216, y: 66 }   // 9: h2 tall loop crown (summiteer planting & waving flag)
+  { x: 192, y: 145 },  // 0: R left sweeping curl (greeting wave)
+  { x: 282, y: 66 },   // 1: R wide upper crown (boarder / snowboarder / surfer)
+  { x: 466, y: 162 },  // 2: s1 smooth dome (seasonal orb juggler)
+  { x: 524, y: 66 },   // 3: h1 narrow tall crown (handstand balancer)
+  { x: 636, y: 63 },   // 4: t_h twin-loop broad crown (skier / sprinter)
+  { x: 681, y: 114 },  // 5: t_h projecting crossbar tip (ice/vine/palm climber)
+  { x: 820, y: 111 },  // 6: S smooth left plateau (seasonal drink & laptop coder)
+  { x: 930, y: 67 },   // 7: S towering right hood (ice/pond/reef angler)
+  { x: 1026, y: 141 }, // 8: r sharp crest (snowball / glider / frisbee thrower)
+  { x: 1216, y: 66 }   // 9: h2 tall loop crown (seasonal summiteer & prop)
 ]
+
+const JUGGLE_COLORS = {
+  winter: ['#e0f4fc', '#219ebc', '#ffffff'],
+  spring: ['#f9a8c9', '#ffd6e2', '#95d5b2'],
+  summer: ['#ffb703', '#00a8e8', '#ff7d00'],
+  autumn: ['#f4a261', '#e76f51', '#9b2226']
+}
 
 function Star4({ cx, cy, size = 8.5, className = 'ornament-star' }) {
   const s = size
@@ -32,6 +41,8 @@ function Star4({ cx, cy, size = 8.5, className = 'ornament-star' }) {
 
 export default function StickmenName() {
   const [spots, setSpots] = useState(DEFAULT_SPOTS)
+  const { season } = useTheme()
+  const juggles = JUGGLE_COLORS[season] || JUGGLE_COLORS.autumn
 
   useEffect(() => {
     let cancelled = false
@@ -154,6 +165,24 @@ export default function StickmenName() {
     }
   }, [])
 
+  const boardColor =
+    season === 'winter'
+      ? '#219ebc'
+      : season === 'spring'
+        ? '#f472b6'
+        : season === 'summer'
+          ? '#ffb703'
+          : '#e76f51'
+
+  const flagColor =
+    season === 'winter'
+      ? '#219ebc'
+      : season === 'spring'
+        ? '#f472b6'
+        : season === 'summer'
+          ? '#ffb703'
+          : '#d95d39'
+
   return (
     <div className="stickmen-stage">
       <svg
@@ -161,7 +190,7 @@ export default function StickmenName() {
         viewBox="30 8 1300 322"
         shapeRendering="geometricPrecision"
         role="img"
-        aria-label="Rishith Suresh in Maellen decorative font with animated stickmen"
+        aria-label={`Rishith Suresh in Maellen decorative font with ${season}-themed animated stickmen`}
       >
         <defs>
           <linearGradient id="glyphGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -218,7 +247,7 @@ export default function StickmenName() {
           {DISPLAY_NAME}
         </text>
 
-        {/* Crisp 1px warm terracotta bottom-right hairline trace */}
+        {/* Crisp 1px bottom-right hairline trace */}
         <text
           x={CENTER_X + 1.8}
           y={BASELINE_Y + 2}
@@ -239,17 +268,17 @@ export default function StickmenName() {
           {DISPLAY_NAME}
         </text>
 
-        {/* 10 Articulated Colored-Head Stickmen Performing Diverse Activities */}
+        {/* 10 Articulated Seasonal Stickmen Performing Diverse Activities */}
         <g className="stickmen-layer">
-          {/* 1. Greeter on R's left curl with natural hip sway & elbow-hinged forearm wave (Tangerine) */}
+          {/* 1. Greeter on R's left curl wearing seasonal attire */}
           <g transform={`translate(${spots[0].x}, ${spots[0].y})`}>
             <path d="M-5 0 L0 -9 M5 0 L0 -9" className="stick-limb" />
             <g transform="translate(0, -9)">
               <g className="anim-sway-torso">
                 <path d="M0 0 L0 -14" className="stick-limb" />
                 <circle cx="0" cy="-18" r="3.8" fill="#ff7d00" stroke="#001524" strokeWidth="1.2" />
+                <SeasonalHeadgear season={season} x={0} y={-18} r={3.8} neck />
                 <path d="M0 -10 L6 -3" className="stick-limb" />
-                {/* Upper arm raised, forearm pivots at elbow */}
                 <path d="M0 -10 L-6 -14" className="stick-limb" />
                 <g transform="translate(-6, -14)">
                   <path d="M0 0 L-4 -6" className="stick-limb anim-elbow-wave-left" />
@@ -258,24 +287,43 @@ export default function StickmenName() {
             </g>
           </g>
 
-          {/* 2. Skateboarder carving with crouch anticipation -> Ollie pop -> knee absorption (Peach) */}
+          {/* 2. Season-adapted Boarder: Snowboarder (Winter), Wave Surfer (Summer), Petal/Leaf Carver */}
           <g transform={`translate(${spots[1].x}, ${spots[1].y})`}>
             <g className="anim-skate-real">
               <g className="anim-skate-crouch">
                 <circle cx="0" cy="-27" r="3.8" fill="#ffddd2" stroke="#001524" strokeWidth="1.2" />
+                <SeasonalHeadgear season={season} x={0} y={-27} r={3.8} neck />
                 <path d="M0 -23 L-1 -11" className="stick-limb" />
                 <path d="M-1 -11 L-5 -6 L-4 -2 M-1 -11 L5 -6 L4 -2" className="stick-limb" />
                 <path d="M0 -19 L-8 -15 L-11 -18 M0 -19 L8 -16 L10 -20" className="stick-limb" />
               </g>
-              <line x1="-10" y1="-2" x2="10" y2="-2" stroke="#ff7d00" strokeWidth="2.2" strokeLinecap="round" />
-              <circle cx="-6" cy="-0.4" r="1.5" fill="#001524" />
-              <circle cx="6" cy="-0.4" r="1.5" fill="#001524" />
+              {season === 'winter' ? (
+                <>
+                  {/* Turned-tip snowboard & frost spray */}
+                  <path d="M-13 -3 Q-11 -1 -7 -1 L7 -1 Q11 -1 13 -3" fill="none" stroke={boardColor} strokeWidth="2.6" strokeLinecap="round" />
+                  <circle cx="-13" cy="0" r="1.3" fill="#ffffff" />
+                  <circle cx="-16" cy="-2" r="1" fill="#bde4f7" />
+                </>
+              ) : season === 'summer' ? (
+                <>
+                  {/* Surfboard fin + wave spray */}
+                  <path d="M-13 -2 Q0 1 13 -3" fill="none" stroke={boardColor} strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M-15 1 Q-10 -2 -6 1" fill="none" stroke="#83c5be" strokeWidth="1.1" strokeLinecap="round" />
+                </>
+              ) : (
+                <>
+                  <line x1="-10" y1="-2" x2="10" y2="-2" stroke={boardColor} strokeWidth="2.2" strokeLinecap="round" />
+                  <circle cx="-6" cy="-0.4" r="1.5" fill="#001524" />
+                  <circle cx="6" cy="-0.4" r="1.5" fill="#001524" />
+                </>
+              )}
             </g>
           </g>
 
-          {/* 3. Parabolic 3-ball juggler on s1 dome with alternating wrist tosses (Deep Teal) */}
+          {/* 3. Seasonal Orbs Juggler (Snowballs / Blossoms / Beach Balls / Harvest Orbs) */}
           <g transform={`translate(${spots[2].x}, ${spots[2].y})`}>
             <circle cx="0" cy="-25" r="3.8" fill="#006d77" stroke="#001524" strokeWidth="1.2" />
+            <SeasonalHeadgear season={season} x={0} y={-25} r={3.8} />
             <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
             <path d="M0 -17 L-5 -14" className="stick-limb" />
             <g transform="translate(-5, -14)">
@@ -285,17 +333,18 @@ export default function StickmenName() {
             <g transform="translate(5, -14)">
               <path d="M0 0 L4 2" className="stick-limb anim-toss-r" />
             </g>
-            <circle cx="-8" cy="-19" r="2.1" fill="#ff7d00" className="anim-parabola-a" />
-            <circle cx="0" cy="-34" r="2.1" fill="#83c5be" className="anim-parabola-b" />
-            <circle cx="8" cy="-19" r="2.1" fill="#e29578" className="anim-parabola-c" />
+            <circle cx="-8" cy="-19" r="2.2" fill={juggles[0]} className="anim-parabola-a" />
+            <circle cx="0" cy="-34" r="2.2" fill={juggles[1]} className="anim-parabola-b" />
+            <circle cx="8" cy="-19" r="2.2" fill={juggles[2]} className="anim-parabola-c" />
           </g>
 
-          {/* 4. One-arm scissor-leg handstand balancer on h1 narrow crown (Deep Teal) */}
+          {/* 4. One-arm scissor-leg handstand balancer with seasonal shades/hat */}
           <g transform={`translate(${spots[3].x}, ${spots[3].y})`}>
             <g className="anim-handstand">
               <path d="M-3.5 0 L0 -9 M3.5 0 L0 -9" className="stick-limb" />
               <path d="M0 -9 L0 -22" className="stick-limb" />
               <circle cx="0" cy="-5" r="3.8" fill="#006d77" stroke="#001524" strokeWidth="1.2" />
+              {season === 'summer' && <SeasonalHeadgear season="summer" x={0} y={-5} r={3.8} />}
               <g transform="translate(0, -22)">
                 <path d="M0 0 L-5 -9" className="stick-limb anim-scissor-a" />
                 <path d="M0 0 L5 -8" className="stick-limb anim-scissor-b" />
@@ -303,26 +352,28 @@ export default function StickmenName() {
             </g>
           </g>
 
-          {/* 5. Turn-around articulated sprinter racing across t_h twin-loop crown (Terracotta) */}
+          {/* 5. Cross-Country Skier (Winter) or Sprinter (Spring / Summer / Autumn) */}
           <g transform={`translate(${spots[4].x}, ${spots[4].y})`}>
             <g className="anim-sprint-turn">
               <g className="anim-run-bounce">
                 <g transform="rotate(10 0 -12)">
                   <circle cx="1" cy="-26" r="3.8" fill="#e29578" stroke="#001524" strokeWidth="1.2" />
+                  <SeasonalHeadgear season={season} x={1} y={-26} r={3.8} neck />
                   <path d="M0 -22 L0 -8" className="stick-limb" />
-                  {/* Hip joint with articulated knee legs */}
                   <g transform="translate(0, -8)">
                     <g className="anim-stride-a">
                       <path d="M0 0 L3 5 L-1 8" className="stick-limb" />
+                      {season === 'winter' && <line x1="-6" y1="8" x2="6" y2="8" stroke="#219ebc" strokeWidth="1.6" strokeLinecap="round" />}
                     </g>
                     <g className="anim-stride-b">
                       <path d="M0 0 L-3 5 L-6 7" className="stick-limb" />
+                      {season === 'winter' && <line x1="-10" y1="7" x2="2" y2="7" stroke="#83c5be" strokeWidth="1.5" strokeLinecap="round" />}
                     </g>
                   </g>
-                  {/* Shoulder joint with bent pumping elbows */}
                   <g transform="translate(0, -18)">
                     <g className="anim-arm-a">
                       <path d="M0 0 L4 4 L8 1" className="stick-limb" />
+                      {season === 'winter' && <line x1="8" y1="1" x2="2" y2="17" className="stick-prop" />}
                     </g>
                     <g className="anim-arm-b">
                       <path d="M0 0 L-4 4 L-1 7" className="stick-limb" />
@@ -333,30 +384,44 @@ export default function StickmenName() {
             </g>
           </g>
 
-          {/* 6. Hand-over-hand alternating rope climber tied to t_h crossbar tip (Rust) */}
+          {/* 6. Ice Climber (Winter), Vine Climber (Spring), Coastal/Autumn Climber */}
           <g transform={`translate(${spots[5].x}, ${spots[5].y})`}>
-            <circle cx="0" cy="0" r="1.6" fill="#78290f" />
-            <line x1="0" y1="0" x2="0" y2={BASELINE_Y - spots[5].y - 4} className="stick-line" />
+            <circle cx="0" cy="0" r="1.6" fill={season === 'winter' ? '#219ebc' : season === 'spring' ? '#40916c' : '#78290f'} />
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2={BASELINE_Y - spots[5].y - 4}
+              className="stick-line"
+              style={season === 'spring' ? { stroke: '#52b788', strokeDasharray: 'none' } : undefined}
+            />
+            {season === 'spring' && (
+              <>
+                <ellipse cx="-2.5" cy="22" rx="2.4" ry="1.2" fill="#52b788" />
+                <ellipse cx="2.5" cy="56" rx="2.4" ry="1.2" fill="#52b788" />
+              </>
+            )}
             <g className="anim-climb-pull">
               <circle cx="5" cy="44" r="3.8" fill="#78290f" stroke="#001524" strokeWidth="1.2" />
+              <SeasonalHeadgear season={season} x={5} y={44} r={3.8} />
               <path d="M5 48 L5 64" className="stick-limb" />
-              {/* Alternating knee-tuck legs */}
               <g transform="translate(5, 64)">
                 <path d="M0 0 L-5 4 L-2 9" className="stick-limb anim-knee-a" />
                 <path d="M0 0 L4 5 L2 10" className="stick-limb anim-knee-b" />
               </g>
-              {/* Alternating hand-over-hand arm pulls */}
               <g transform="translate(5, 53)">
                 <path d="M0 0 L-5 -7" className="stick-limb anim-reach-a" />
+                {season === 'winter' && <path d="M-5 -7 L-8 -9 L-3 -9" stroke="#8ecae6" strokeWidth="1.2" fill="none" />}
                 <path d="M0 0 L-5 5" className="stick-limb anim-reach-b" />
               </g>
             </g>
           </g>
 
-          {/* 7. Music-grooving laptop coder with dual typing & floating eighth note on S (Tangerine) */}
+          {/* 7. Laptop Coder with Cocoa (Winter), Garden Sprout (Spring), Iced Drink (Summer), Latte (Autumn) */}
           <g transform={`translate(${spots[6].x}, ${spots[6].y})`}>
             <g className="anim-music-groove">
               <circle cx="0" cy="-21" r="3.8" fill="#ff7d00" stroke="#001524" strokeWidth="1.2" />
+              <SeasonalHeadgear season={season} x={0} y={-21} r={3.8} neck />
               <path d="M0 -17 L0 -2 L6 0 L8 2" className="stick-limb" />
               <path d="M0 -2 L-4 2" className="stick-limb" />
               <g transform="translate(0, -13)">
@@ -365,64 +430,132 @@ export default function StickmenName() {
               </g>
             </g>
             <path d="M9 -1 L15 -1 L17 -7" className="stick-prop" />
+            {(season === 'winter' || season === 'autumn') && (
+              <g transform="translate(-10, -5)">
+                <rect x="0" y="0" width="4" height="4.5" rx="0.8" fill="#ffddd2" stroke="#78290f" strokeWidth="0.9" />
+                <path d="M2 -1 Q3 -4 2 -6" className="stick-line anim-steam" />
+              </g>
+            )}
+            {season === 'summer' && (
+              <g transform="translate(-10, -6)">
+                <rect x="0" y="0" width="3.8" height="5.5" rx="0.7" fill="#8ecae6" stroke="#006d77" strokeWidth="0.8" />
+                <path d="M2 0 L3.5 -3.5 L5 -4" stroke="#ff7d00" strokeWidth="0.9" fill="none" />
+              </g>
+            )}
             <text x="-8" y="-30" className="stick-note anim-note-float">♪</text>
           </g>
 
-          {/* 8. Fisherman on S's towering right hood with sudden bite tug & water ripple (Gold) */}
+          {/* 8. Ice / Pond / Reef Angler on S's towering right hood */}
           <g transform={`translate(${spots[7].x}, ${spots[7].y})`}>
             <path d="M0 -2 L7 0 L8 5 M0 -2 L4 5" className="stick-limb" />
             <g transform="translate(0, -2)">
               <g className="anim-fish-lean">
                 <circle cx="0" cy="-20" r="3.8" fill="#ffc300" stroke="#001524" strokeWidth="1.2" />
+                <SeasonalHeadgear season={season} x={0} y={-20} r={3.8} neck />
                 <path d="M0 -16 L0 0" className="stick-limb" />
                 <path d="M0 -12 L9 -11" className="stick-limb" />
                 <path d="M9 -11 Q19 -22 28 -12" className="stick-prop" fill="none" />
               </g>
             </g>
             <line x1="28" y1="-14" x2="28" y2="54" className="stick-line anim-bite-bob" />
-            <circle cx="28" cy="54" r="2.3" fill="#ff7d00" className="anim-bite-bob" />
-            <ellipse cx="28" cy="54" rx="5" ry="1.8" className="stick-ripple anim-ripple" />
+            <circle cx="28" cy="54" r="2.3" fill={season === 'winter' ? '#219ebc' : '#ff7d00'} className="anim-bite-bob" />
+            <ellipse
+              cx="28"
+              cy="54"
+              rx={season === 'winter' ? 6.5 : 5}
+              ry="1.8"
+              className="stick-ripple anim-ripple"
+              style={season === 'winter' ? { stroke: '#bde4f7', fill: 'rgba(189, 228, 247, 0.25)' } : undefined}
+            />
           </g>
 
-          {/* 9. Wind-up paper airplane thrower on r's peak with articulated follow-through (Rust) */}
+          {/* 9. Snowball (Winter), Sakura Glider (Spring), Beach Frisbee (Summer), Maple Leaf Glider (Autumn) */}
           <g transform={`translate(${spots[8].x}, ${spots[8].y})`}>
             <g className="anim-throw-lean">
               <circle cx="0" cy="-25" r="3.7" fill="#78290f" stroke="#001524" strokeWidth="1.2" />
+              <SeasonalHeadgear season={season} x={0} y={-25} r={3.7} />
               <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
               <path d="M0 -17 L-6 -12" className="stick-limb" />
               <g transform="translate(0, -17)">
                 <path d="M0 0 L8 -4" className="stick-limb anim-throw" />
               </g>
             </g>
-            <path
-              d="M11 -24 L21 -26 L14 -20 Z"
-              fill="#ffddd2"
-              stroke="#001524"
-              strokeWidth="0.9"
-              className="anim-plane"
-            />
+            {season === 'winter' ? (
+              <circle
+                cx="14"
+                cy="-23"
+                r="3.1"
+                fill="#ffffff"
+                stroke="#219ebc"
+                strokeWidth="1"
+                className="anim-plane"
+              />
+            ) : season === 'summer' ? (
+              <ellipse
+                cx="15"
+                cy="-23"
+                rx="5.5"
+                ry="1.8"
+                fill="#ffb703"
+                stroke="#001524"
+                strokeWidth="0.9"
+                className="anim-plane"
+              />
+            ) : (
+              <path
+                d="M11 -24 L21 -26 L14 -20 Z"
+                fill={season === 'spring' ? '#ffd6e2' : '#f4a261'}
+                stroke="#001524"
+                strokeWidth="0.9"
+                className="anim-plane"
+              />
+            )}
           </g>
 
-          {/* 10. Summiteer planting & waving a fluttering pennant flag atop h2's crown (Terracotta) */}
+          {/* 10. Summiteer with Snowman (Winter), Daisy (Spring), Beach Umbrella (Summer), Pumpkin (Autumn) */}
           <g transform={`translate(${spots[9].x}, ${spots[9].y})`}>
             <path d="M-5 0 L0 -9 M5 0 L0 -9" className="stick-limb" />
             <g transform="translate(0, -9)">
               <g className="anim-sway-torso">
                 <path d="M0 0 L0 -14" className="stick-limb" />
                 <circle cx="0" cy="-18" r="3.9" fill="#e29578" stroke="#001524" strokeWidth="1.2" />
-                {/* Left elbow wave */}
+                <SeasonalHeadgear season={season} x={0} y={-18} r={3.9} neck />
                 <path d="M0 -10 L-6 -14" className="stick-limb" />
                 <g transform="translate(-6, -14)">
                   <path d="M0 0 L-3 -6" className="stick-limb anim-elbow-wave-left" />
                 </g>
-                {/* Right hand planting & swaying summit flag */}
                 <path d="M0 -10 L7 -14" className="stick-limb" />
                 <g transform="translate(7, 9)">
                   <line x1="0" y1="0" x2="0" y2="-36" className="stick-prop" />
-                  <path d="M0 -36 L11 -32 L0 -28 Z" fill="#ff7d00" stroke="#001524" strokeWidth="0.8" className="anim-flag-flutter" />
+                  {season === 'summer' ? (
+                    <path d="M-9 -34 Q0 -42 9 -34 Z" fill="#ffb703" stroke="#001524" strokeWidth="0.9" className="anim-flag-flutter" />
+                  ) : (
+                    <path d="M0 -36 L11 -32 L0 -28 Z" fill={flagColor} stroke="#001524" strokeWidth="0.8" className="anim-flag-flutter" />
+                  )}
                 </g>
               </g>
             </g>
+            {/* Seasonal companion ornament beside summiteer */}
+            {season === 'winter' && (
+              <g transform="translate(-14, 0)">
+                <circle cx="0" cy="-3.5" r="3.5" fill="#ffffff" stroke="#219ebc" strokeWidth="0.9" />
+                <circle cx="0" cy="-9" r="2.5" fill="#ffffff" stroke="#219ebc" strokeWidth="0.9" />
+                <path d="M0 -9 L3 -8.5" stroke="#ff7d00" strokeWidth="1.1" strokeLinecap="round" />
+              </g>
+            )}
+            {season === 'autumn' && (
+              <g transform="translate(-14, 0)">
+                <ellipse cx="0" cy="-3" rx="4.2" ry="3" fill="#e76f51" stroke="#78290f" strokeWidth="0.8" />
+                <path d="M0 -6 Q1 -8.5 2.2 -8.5" stroke="#40916c" strokeWidth="1" fill="none" />
+              </g>
+            )}
+            {season === 'spring' && (
+              <g transform="translate(-13, 0)">
+                <line x1="0" y1="0" x2="0" y2="-9" stroke="#40916c" strokeWidth="1.2" />
+                <circle cx="0" cy="-10" r="2.6" fill="#ffd6e2" stroke="#f472b6" strokeWidth="0.8" />
+                <circle cx="0" cy="-10" r="1" fill="#ffb703" />
+              </g>
+            )}
           </g>
         </g>
       </svg>
