@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTheme } from './ThemeProvider'
 
 /**
  * Architectural Hero background focused on flowing line animations:
@@ -9,6 +10,8 @@ import { useEffect, useRef } from 'react'
 export default function HeroBackground() {
   const canvasRef = useRef(null)
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false })
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -22,15 +25,27 @@ export default function HeroBackground() {
     let time = 0
     let lastRippleAt = 0
 
-    const shades = [
-      '#006d77',
-      '#83c5be',
-      '#15616d',
-      '#e29578',
-      '#ff7d00',
-      '#78290f',
-      '#ffddd2'
-    ]
+    const shades = isDark
+      ? [
+          '#83c5be',
+          '#ffecd1',
+          '#1b8a96',
+          '#e29578',
+          '#ff7d00',
+          '#ffc300',
+          '#ffddd2'
+        ]
+      : [
+          '#006d77',
+          '#83c5be',
+          '#15616d',
+          '#e29578',
+          '#ff7d00',
+          '#78290f',
+          '#ffddd2'
+        ]
+
+    const fadeStop = isDark ? 'rgba(3, 19, 31, 0)' : 'rgba(237, 246, 249, 0)'
 
     // Gently reduced particle & polygon counts so the typography breathes
     const motes = Array.from({ length: 18 }, (_, i) => ({
@@ -59,8 +74,20 @@ export default function HeroBackground() {
 
     // Balanced set of sweeping blueprint lines
     const scanLines = [
-      { axis: 'x', pos: 0.22, speed: 0.015, color: 'rgba(0, 109, 119, 0.09)', dash: [14, 22] },
-      { axis: 'y', pos: 0.72, speed: -0.012, color: 'rgba(226, 149, 120, 0.11)', dash: [18, 20] }
+      {
+        axis: 'x',
+        pos: 0.22,
+        speed: 0.015,
+        color: isDark ? 'rgba(131, 197, 190, 0.14)' : 'rgba(0, 109, 119, 0.09)',
+        dash: [14, 22]
+      },
+      {
+        axis: 'y',
+        pos: 0.72,
+        speed: -0.012,
+        color: isDark ? 'rgba(226, 149, 120, 0.16)' : 'rgba(226, 149, 120, 0.11)',
+        dash: [18, 20]
+      }
     ]
 
     const ripples = []
@@ -173,7 +200,7 @@ export default function HeroBackground() {
     const drawBloom = (cx, cy, radius, rgba) => {
       const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius)
       grad.addColorStop(0, rgba)
-      grad.addColorStop(1, 'rgba(237, 246, 249, 0)')
+      grad.addColorStop(1, fadeStop)
       ctx.fillStyle = grad
       ctx.beginPath()
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
@@ -209,7 +236,7 @@ export default function HeroBackground() {
         ctx.closePath()
         const grad = ctx.createLinearGradient(0, height * yRatio - amp, 0, height)
         grad.addColorStop(0, fillRgba)
-        grad.addColorStop(1, 'rgba(237, 246, 249, 0)')
+        grad.addColorStop(1, fadeStop)
         ctx.fillStyle = grad
         ctx.fill()
       }
@@ -221,7 +248,7 @@ export default function HeroBackground() {
           const py = waveY(pnx, yRatio, amp, freq, speed, phaseOffset)
           const glow = ctx.createRadialGradient(px, py, 0, px, py, 14)
           glow.addColorStop(0, pulseColor)
-          glow.addColorStop(1, 'rgba(237, 246, 249, 0)')
+          glow.addColorStop(1, fadeStop)
           ctx.fillStyle = glow
           ctx.beginPath()
           ctx.arc(px, py, 14, 0, Math.PI * 2)
@@ -266,31 +293,31 @@ export default function HeroBackground() {
           x: width * (0.2 + Math.sin(time * 0.26) * 0.09),
           y: height * (0.3 + Math.cos(time * 0.22) * 0.08),
           r: Math.max(width, height) * 0.36,
-          rgba: 'rgba(131, 197, 190, 0.34)'
+          rgba: isDark ? 'rgba(0, 109, 119, 0.28)' : 'rgba(131, 197, 190, 0.34)'
         },
         {
           x: width * (0.8 + Math.cos(time * 0.24) * 0.09),
           y: height * (0.32 + Math.sin(time * 0.25) * 0.09),
           r: Math.max(width, height) * 0.34,
-          rgba: 'rgba(255, 221, 210, 0.52)'
+          rgba: isDark ? 'rgba(226, 149, 120, 0.14)' : 'rgba(255, 221, 210, 0.52)'
         },
         {
           x: width * (0.5 + Math.sin(time * 0.19 + 1.2) * 0.13),
           y: height * (0.68 + Math.cos(time * 0.22) * 0.08),
           r: Math.max(width, height) * 0.32,
-          rgba: 'rgba(255, 125, 0, 0.12)'
+          rgba: isDark ? 'rgba(255, 125, 0, 0.14)' : 'rgba(255, 125, 0, 0.12)'
         },
         {
           x: width * (0.62 + Math.cos(time * 0.18) * 0.1),
           y: height * (0.2 + Math.sin(time * 0.24) * 0.07),
           r: Math.max(width, height) * 0.26,
-          rgba: 'rgba(0, 109, 119, 0.15)'
+          rgba: isDark ? 'rgba(131, 197, 190, 0.16)' : 'rgba(0, 109, 119, 0.15)'
         },
         {
           x: width * (0.34 + Math.sin(time * 0.21 + 2.4) * 0.08),
           y: height * (0.72 + Math.cos(time * 0.18) * 0.07),
           r: Math.max(width, height) * 0.24,
-          rgba: 'rgba(226, 149, 120, 0.2)'
+          rgba: isDark ? 'rgba(120, 41, 15, 0.22)' : 'rgba(226, 149, 120, 0.2)'
         }
       ]
       blooms.forEach(b => drawBloom(b.x, b.y, b.r, b.rgba))
@@ -323,12 +350,53 @@ export default function HeroBackground() {
       const cy = height * 0.48
 
       // 3. Subtle Lissajous ribbon curve behind the centerpiece
-      drawLissajous(cx, cy, width * 0.36, height * 0.25, 2, 3, time * 0.26, 'rgba(131, 197, 190, 0.15)', [10, 14])
+      drawLissajous(
+        cx,
+        cy,
+        width * 0.36,
+        height * 0.25,
+        2,
+        3,
+        time * 0.26,
+        isDark ? 'rgba(131, 197, 190, 0.2)' : 'rgba(131, 197, 190, 0.15)',
+        [10, 14]
+      )
 
       // 4. 3 calmer layered harmonic wave lines + 2 surfing pulses
-      drawWaveBand(0.24, 20, 4.8, 0.48, 'rgba(0, 109, 119, 0.14)', 'rgba(131, 197, 190, 0.05)', 0, 'rgba(0, 109, 119, 0.42)', 0.11)
-      drawWaveBand(0.55, 22, 5.2, 0.42, 'rgba(226, 149, 120, 0.22)', 'rgba(255, 236, 209, 0.08)', 2.1, 'rgba(255, 125, 0, 0.5)', 0.13)
-      drawWaveBand(0.78, 17, 4.6, -0.34, 'rgba(255, 125, 0, 0.14)', null, 3.8, null, 0, [8, 14])
+      drawWaveBand(
+        0.24,
+        20,
+        4.8,
+        0.48,
+        isDark ? 'rgba(131, 197, 190, 0.22)' : 'rgba(0, 109, 119, 0.14)',
+        isDark ? 'rgba(0, 109, 119, 0.08)' : 'rgba(131, 197, 190, 0.05)',
+        0,
+        isDark ? 'rgba(131, 197, 190, 0.58)' : 'rgba(0, 109, 119, 0.42)',
+        0.11
+      )
+      drawWaveBand(
+        0.55,
+        22,
+        5.2,
+        0.42,
+        isDark ? 'rgba(226, 149, 120, 0.28)' : 'rgba(226, 149, 120, 0.22)',
+        isDark ? 'rgba(255, 125, 0, 0.04)' : 'rgba(255, 236, 209, 0.08)',
+        2.1,
+        isDark ? 'rgba(255, 125, 0, 0.65)' : 'rgba(255, 125, 0, 0.5)',
+        0.13
+      )
+      drawWaveBand(
+        0.78,
+        17,
+        4.6,
+        -0.34,
+        isDark ? 'rgba(255, 125, 0, 0.2)' : 'rgba(255, 125, 0, 0.14)',
+        null,
+        3.8,
+        null,
+        0,
+        [8, 14]
+      )
 
       // 5. Rotating degree dial & 2 astrolabe arcs with satellites
       const baseR = Math.min(width, height) * 0.44
@@ -336,7 +404,7 @@ export default function HeroBackground() {
       ctx.save()
       ctx.translate(cx, cy)
       ctx.rotate(time * 0.045)
-      ctx.strokeStyle = 'rgba(0, 109, 119, 0.09)'
+      ctx.strokeStyle = isDark ? 'rgba(131, 197, 190, 0.16)' : 'rgba(0, 109, 119, 0.09)'
       ctx.lineWidth = 0.85
       const tickR1 = baseR * 0.96
       const tickR2 = baseR * 1.01
@@ -351,8 +419,22 @@ export default function HeroBackground() {
       ctx.restore()
 
       const orbits = [
-        { r: baseR * 0.72, start: time * 0.15, span: Math.PI * 1.05, color: 'rgba(0, 109, 119, 0.16)', dash: [], sat: '#ff7d00' },
-        { r: baseR * 1.04, start: -time * 0.11 + 1.1, span: Math.PI * 0.95, color: 'rgba(226, 149, 120, 0.22)', dash: [4, 10], sat: '#006d77' }
+        {
+          r: baseR * 0.72,
+          start: time * 0.15,
+          span: Math.PI * 1.05,
+          color: isDark ? 'rgba(131, 197, 190, 0.22)' : 'rgba(0, 109, 119, 0.16)',
+          dash: [],
+          sat: '#ff7d00'
+        },
+        {
+          r: baseR * 1.04,
+          start: -time * 0.11 + 1.1,
+          span: Math.PI * 0.95,
+          color: isDark ? 'rgba(226, 149, 120, 0.26)' : 'rgba(226, 149, 120, 0.22)',
+          dash: [4, 10],
+          sat: isDark ? '#83c5be' : '#006d77'
+        }
       ]
 
       orbits.forEach(o => {
@@ -423,8 +505,12 @@ export default function HeroBackground() {
           if (dist < 125) {
             ctx.save()
             ctx.strokeStyle = i % 2 === 0
-              ? `rgba(0, 109, 119, ${(1 - dist / 125) * 0.14})`
-              : `rgba(226, 149, 120, ${(1 - dist / 125) * 0.12})`
+              ? (isDark
+                ? `rgba(131, 197, 190, ${(1 - dist / 125) * 0.2})`
+                : `rgba(0, 109, 119, ${(1 - dist / 125) * 0.14})`)
+              : (isDark
+                ? `rgba(226, 149, 120, ${(1 - dist / 125) * 0.18})`
+                : `rgba(226, 149, 120, ${(1 - dist / 125) * 0.12})`)
             ctx.lineWidth = 0.8
             ctx.beginPath()
             ctx.moveTo(coords[i].x, coords[i].y)
@@ -506,7 +592,7 @@ export default function HeroBackground() {
       parentEl?.removeEventListener('pointerdown', onPointerDown)
       parentEl?.removeEventListener('pointerleave', onPointerLeave)
     }
-  }, [])
+  }, [isDark])
 
   return <canvas ref={canvasRef} className="hero-bg-canvas" aria-hidden="true" />
 }

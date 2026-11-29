@@ -11,14 +11,18 @@ import {
   Award,
   Download,
   Linkedin,
-  ArrowUpRight
+  ArrowUpRight,
+  Sun,
+  Moon
 } from 'lucide-react'
 import { profile, projects, getGithubUrl } from '../data/site'
+import { useTheme } from './ThemeProvider'
 
 export default function CommandPalette({ open, onClose }) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const [copied, setCopied] = useState(false)
+  const { theme, toggleTheme } = useTheme()
   const inputRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
@@ -57,6 +61,16 @@ export default function CommandPalette({ open, onClose }) {
     }))
 
     const actions = [
+      {
+        id: 'act-theme',
+        label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+        tag: `THEME · ${theme === 'dark' ? 'DARK' : 'LIGHT'}`,
+        icon: theme === 'dark' ? Sun : Moon,
+        run: () => {
+          toggleTheme()
+          onClose()
+        }
+      },
       {
         id: 'act-cv',
         label: 'Download CV (PDF)',
@@ -115,7 +129,7 @@ export default function CommandPalette({ open, onClose }) {
         item.label.toLowerCase().includes(q) ||
         item.tag.toLowerCase().includes(q)
     )
-  }, [query, copied, location.pathname])
+  }, [query, copied, location.pathname, theme, toggleTheme])
 
   useEffect(() => {
     if (open) {

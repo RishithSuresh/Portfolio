@@ -170,6 +170,12 @@ export default function StickmenName() {
             <stop offset="100%" stopColor="#001524" />
           </linearGradient>
 
+          <linearGradient id="glyphGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#ffecd1" />
+            <stop offset="55%" stopColor="#edf6f9" />
+            <stop offset="100%" stopColor="#83c5be" />
+          </linearGradient>
+
           <filter id="textGlow" x="-16%" y="-24%" width="132%" height="148%">
             <feGaussianBlur stdDeviation="6.5" result="blurA" />
             <feColorMatrix

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, X, ArrowUpRight, Search } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Search, Sun, Moon } from 'lucide-react'
 import { profile } from '../data/site'
+import { useTheme } from './ThemeProvider'
 import SectionStickman from './SectionStickman'
 
 const links = [
@@ -15,6 +16,7 @@ const links = [
 
 export default function Navbar({ onOpenSearch }) {
   const [open, setOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -54,6 +56,16 @@ export default function Navbar({ onOpenSearch }) {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
           {onOpenSearch && (
             <button
               type="button"
