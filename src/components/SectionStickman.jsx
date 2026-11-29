@@ -85,40 +85,127 @@ const VARIANTS = {
     )
   },
 
-  // 5. Kicking observer seated playfully over dark showcase bezel (Projects)
+  // 5. Season-reactive Showcase Bezel Performer (Projects)
   observer: {
     viewBox: '-18 -32 38 44',
-    render: season => (
-      <>
-        <g className="anim-sway-torso">
-          <circle cx="0" cy="-20" r="3.9" fill="#ffddd2" stroke="#001524" strokeWidth="1.25" />
-          <SeasonalHeadgear season={season} x={0} y={-20} r={3.9} neck />
-          <path d="M0 -16 L0 0" className="stick-limb" />
-          <path d="M0 -11 L7 -6 L11 -1 M0 -11 L-6 -14" className="stick-limb" />
-        </g>
-        <path d="M0 0 L-7 2" className="stick-limb" />
-        <path d="M0 0 L3 9" className="stick-limb anim-kick-seated" />
-      </>
-    )
+    render: season => {
+      if (season === 'winter') {
+        return (
+          <g className="anim-sway-torso">
+            <circle cx="0" cy="-20" r="3.9" fill="#bde4f7" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="winter" x={0} y={-20} r={3.9} neck />
+            <path d="M0 -16 L0 0 M0 0 L-7 2" className="stick-limb" />
+            <path d="M0 0 L3 9" className="stick-limb anim-kick-seated" />
+            <path d="M0 -11 L-7 -15" className="stick-limb" />
+            <g transform="translate(0, -11)">
+              <path d="M0 0 L8 -5" className="stick-limb anim-throw" />
+            </g>
+            <circle cx="11" cy="-16" r="2.3" fill="#ffffff" stroke="#8ecae6" strokeWidth="0.7" className="anim-plane" />
+          </g>
+        )
+      }
+      if (season === 'spring') {
+        return (
+          <g className="anim-sway-torso">
+            <circle cx="0" cy="-20" r="3.9" fill="#ffd6e2" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="spring" x={0} y={-20} r={3.9} />
+            <path d="M0 -16 L0 0 M0 0 L-7 2" className="stick-limb" />
+            <path d="M0 0 L3 9" className="stick-limb anim-kick-seated" />
+            <g transform="translate(0, -11)" className="anim-net-sweep">
+              <path d="M0 0 L9 -8" className="stick-limb" />
+              <ellipse cx="12" cy="-10" rx="3.4" ry="2" transform="rotate(-30 12 -10)" fill="rgba(255,214,226,0.4)" stroke="#78290f" strokeWidth="1" />
+            </g>
+          </g>
+        )
+      }
+      if (season === 'summer') {
+        return (
+          <g className="anim-sway-torso">
+            <circle cx="0" cy="-20" r="3.9" fill="#ffb703" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="summer" x={0} y={-20} r={3.9} />
+            <path d="M0 -16 L0 0 M0 0 L-7 2 M0 -11 L-6 -14 M0 -11 L7 -6" className="stick-limb" />
+            <path d="M0 0 L5 7" className="stick-limb anim-kick-seated" />
+            <circle cx="9" cy="10" r="2.8" fill="#00a8e8" stroke="#001524" strokeWidth="0.8" className="anim-volley-ball" />
+          </g>
+        )
+      }
+      return (
+        <>
+          <g className="anim-sway-torso">
+            <circle cx="0" cy="-20" r="3.9" fill="#ffddd2" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="autumn" x={0} y={-20} r={3.9} neck />
+            <path d="M0 -16 L0 0 M0 -11 L7 -6 L11 -1 M0 -11 L-6 -14" className="stick-limb" />
+          </g>
+          <path d="M0 0 L-7 2" className="stick-limb" />
+          <path d="M0 0 L3 9" className="stick-limb anim-kick-seated" />
+          <ellipse cx="6" cy="10" rx="2.4" ry="1.2" fill="#e76f51" className="anim-snow-puff-a" />
+        </>
+      )
+    }
   },
 
-  // 6. Articulated wrench mechanic tightening gears (Projects More Experiments)
+  // 6. Seasonal Action Tinkerer (Gardening / Ice-Sculpting / Kite / Leaf Raking)
   tinker: {
     viewBox: '-18 -36 38 40',
-    render: season => (
-      <>
-        <circle cx="0" cy="-25" r="3.7" fill="#83c5be" stroke="#001524" strokeWidth="1.25" />
-        <SeasonalHeadgear season={season} x={0} y={-25} r={3.7} />
-        <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
-        <path d="M0 -16 L-6 -10" className="stick-limb" />
-        <g transform="translate(0, -16)">
-          <g className="anim-wrench">
-            <path d="M0 0 L8 -5" className="stick-limb" />
-            <path d="M7 -4 L13 -10 M11 -12 L15 -8" className="stick-prop" />
+    render: season => {
+      if (season === 'winter') {
+        return (
+          <>
+            <circle cx="0" cy="-25" r="3.7" fill="#bde4f7" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="winter" x={0} y={-25} r={3.7} />
+            <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L-6 -10" className="stick-limb" />
+            <g transform="translate(0, -16)" className="anim-shovel-arm">
+              <path d="M0 0 L9 -2" className="stick-limb" />
+              <line x1="7" y1="-4" x2="14" y2="3" className="stick-prop" />
+            </g>
+            <circle cx="14" cy="-8" r="1.6" fill="#ffffff" className="anim-snow-puff-a" />
+          </>
+        )
+      }
+      if (season === 'spring') {
+        return (
+          <>
+            <g className="anim-water-tilt">
+              <circle cx="0" cy="-25" r="3.7" fill="#95d5b2" stroke="#001524" strokeWidth="1.25" />
+              <SeasonalHeadgear season="spring" x={0} y={-25} r={3.7} />
+              <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L8 -12" className="stick-limb" />
+              <rect x="8" y="-14" width="5" height="4" rx="1" fill="#48cae4" stroke="#006d77" strokeWidth="0.9" />
+            </g>
+            <g transform="translate(15, 0)" className="anim-bloom-grow">
+              <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
+              <circle cx="0" cy="-9" r="2.2" fill="#f9a8c9" />
+            </g>
+          </>
+        )
+      }
+      if (season === 'autumn') {
+        return (
+          <>
+            <circle cx="0" cy="-25" r="3.7" fill="#e29578" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="autumn" x={0} y={-25} r={3.7} />
+            <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L-6 -10" className="stick-limb" />
+            <g className="anim-rake-sweep">
+              <path d="M0 -16 L8 -10" className="stick-limb" />
+              <line x1="3" y1="-15" x2="13" y2="0" className="stick-prop" />
+            </g>
+            <ellipse cx="13" cy="-1" rx="2.5" ry="1.3" fill="#e76f51" />
+          </>
+        )
+      }
+      return (
+        <>
+          <circle cx="0" cy="-25" r="3.7" fill="#83c5be" stroke="#001524" strokeWidth="1.25" />
+          <SeasonalHeadgear season="summer" x={0} y={-25} r={3.7} />
+          <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0 M0 -16 L-6 -10" className="stick-limb" />
+          <g transform="translate(0, -16)">
+            <g className="anim-wrench">
+              <path d="M0 0 L8 -5" className="stick-limb" />
+              <path d="M7 -4 L13 -10 M11 -12 L15 -8" className="stick-prop" />
+            </g>
           </g>
-        </g>
-      </>
-    )
+        </>
+      )
+    }
   },
 
   // 7. Astronomer adjusting telescope focus lens (Research card rim)
@@ -230,26 +317,64 @@ const VARIANTS = {
     }
   },
 
-  // 12. Jumping star/snowflake/blossom-catcher (GitHub header)
+  // 12. Seasonal Jumper (Snowflake / Butterfly / Volleyball / Falling Leaf Catcher)
   starCheer: {
     viewBox: '-18 -40 38 44',
-    render: season => (
-      <>
-        <g className="anim-jump-soft">
-          <circle cx="0" cy="-25" r="3.8" fill="#e29578" stroke="#001524" strokeWidth="1.25" />
-          <SeasonalHeadgear season={season} x={0} y={-25} r={3.8} />
-          <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
-          <path d="M0 -17 L-7 -24 M0 -17 L8 -25" className="stick-limb" />
-        </g>
-        <path
-          d="M11 -34 L12.5 -30.5 L16 -29 L12.5 -27.5 L11 -24 L9.5 -27.5 L6 -29 L9.5 -30.5 Z"
-          fill={season === 'winter' ? '#bde4f7' : season === 'spring' ? '#f9a8c9' : season === 'autumn' ? '#e76f51' : '#ffc300'}
-          stroke="#001524"
-          strokeWidth="0.7"
-          className="anim-twinkle"
-        />
-      </>
-    )
+    render: season => {
+      if (season === 'spring') {
+        return (
+          <>
+            <g className="anim-jump-soft">
+              <circle cx="0" cy="-25" r="3.8" fill="#ffd6e2" stroke="#001524" strokeWidth="1.25" />
+              <SeasonalHeadgear season="spring" x={0} y={-25} r={3.8} />
+              <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
+              <path d="M0 -17 L-7 -24 M0 -17 L9 -26" className="stick-limb" />
+            </g>
+            <g transform="translate(12, -31)" className="anim-butterfly-flap">
+              <ellipse cx="-2" cy="0" rx="2.4" ry="1.6" fill="#f9a8c9" />
+              <ellipse cx="2" cy="0" rx="2.4" ry="1.6" fill="#ffb703" />
+            </g>
+          </>
+        )
+      }
+      if (season === 'summer') {
+        return (
+          <>
+            <g className="anim-volley-jump">
+              <circle cx="0" cy="-25" r="3.8" fill="#ffb703" stroke="#001524" strokeWidth="1.25" />
+              <SeasonalHeadgear season="summer" x={0} y={-25} r={3.8} />
+              <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
+              <path d="M0 -17 L-6 -25 M0 -17 L6 -25" className="stick-limb" />
+            </g>
+            <circle cx="4" cy="-35" r="3.3" fill="#00a8e8" stroke="#001524" strokeWidth="0.8" className="anim-volley-ball" />
+          </>
+        )
+      }
+      if (season === 'winter') {
+        return (
+          <>
+            <g className="anim-jump-soft">
+              <circle cx="0" cy="-25" r="3.8" fill="#bde4f7" stroke="#001524" strokeWidth="1.25" />
+              <SeasonalHeadgear season="winter" x={0} y={-25} r={3.8} />
+              <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
+              <path d="M0 -17 L-7 -24 M0 -17 L8 -25" className="stick-limb" />
+            </g>
+            <path d="M11 -34 L11 -24 M6.5 -31.5 L15.5 -26.5 M15.5 -31.5 L6.5 -26.5" stroke="#e0f4fc" strokeWidth="1.5" strokeLinecap="round" className="anim-twinkle" />
+          </>
+        )
+      }
+      return (
+        <>
+          <g className="anim-jump-soft">
+            <circle cx="0" cy="-25" r="3.8" fill="#e29578" stroke="#001524" strokeWidth="1.25" />
+            <SeasonalHeadgear season="autumn" x={0} y={-25} r={3.8} />
+            <path d="M0 -21 L0 -8 L-5 0 M0 -8 L5 0" className="stick-limb" />
+            <path d="M0 -17 L-7 -24 M0 -17 L8 -25" className="stick-limb" />
+          </g>
+          <ellipse cx="12" cy="-30" rx="3.4" ry="1.8" transform="rotate(-24 12 -30)" fill="#e76f51" stroke="#78290f" strokeWidth="0.7" className="anim-twinkle" />
+        </>
+      )
+    }
   },
 
   // 13. Springy pogo-stick hopper (GitHub repo card)
@@ -333,13 +458,13 @@ const VARIANTS = {
     )
   },
 
-  // 16. Stargazing lounger with seasonal beverage (Cocoa / Meadow Cup / Iced Drink / Latte)
+  // 16. Lounger performing seasonal relaxation (Campfire Cocoa / Blossom Reading / Iced Shades / Bonfire Marshmallow)
   lounger: {
     viewBox: '-22 -24 46 28',
     render: season => (
       <>
         <circle cx="-11" cy="-12" r="3.7" fill="#ffc300" stroke="#001524" strokeWidth="1.2" />
-        <SeasonalHeadgear season={season} x={-11} y={-12} r={3.7} />
+        <SeasonalHeadgear season={season} x={-11} y={-12} r={3.7} neck={season === 'winter' || season === 'autumn'} />
         <path d="M-8 -9 L4 -2 L13 0 M4 -2 L9 -6 L16 0" className="stick-limb" />
         <path d="M-6 -8 L-10 -2 L-13 0" className="stick-limb" />
         {season === 'summer' ? (
@@ -347,6 +472,11 @@ const VARIANTS = {
             <rect x="13" y="-7" width="4.5" height="6.5" rx="0.8" fill="#8ecae6" stroke="#006d77" strokeWidth="0.9" />
             <path d="M15 -7 L17 -11 L19 -11.5" stroke="#ff7d00" strokeWidth="1" fill="none" strokeLinecap="round" />
           </>
+        ) : season === 'spring' ? (
+          <g transform="translate(15, 0)" className="anim-bloom-grow">
+            <line x1="0" y1="0" x2="0" y2="-8" stroke="#40916c" strokeWidth="1.2" />
+            <circle cx="0" cy="-9" r="2.4" fill="#f9a8c9" />
+          </g>
         ) : (
           <>
             <rect x="13" y="-6" width="4.5" height="5.5" rx="1" fill="#ffddd2" stroke="#78290f" strokeWidth="1" />
@@ -357,7 +487,7 @@ const VARIANTS = {
     )
   },
 
-  // 17. Elbow-hinged goodbye waver wearing seasonal headwear (Footer right)
+  // 17. Seasonal Goodbye Performer (Footer right)
   waver: {
     viewBox: '-18 -38 36 42',
     render: season => (
@@ -372,6 +502,7 @@ const VARIANTS = {
             <path d="M0 -10 L6 -14" className="stick-limb" />
             <g transform="translate(6, -14)">
               <path d="M0 0 L3 -6" className="stick-limb anim-elbow-wave" />
+              {season === 'spring' && <circle cx="3" cy="-7" r="2" fill="#f9a8c9" />}
             </g>
           </g>
         </g>
